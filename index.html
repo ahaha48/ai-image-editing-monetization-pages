@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI×Canva画像編集マネタイズ同行の受講生用ホーム">
+  <title>AI×Canva画像編集マネタイズ同行｜受講生ホーム</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #fffaf4;
+      --surface: #ffffff;
+      --line: #e7e2dc;
+      --navy: #172a46;
+      --teal: #00a7a5;
+      --teal-dark: #007b79;
+      --teal-soft: #e8f8f6;
+      --pink: #f7a7bb;
+      --pink-soft: #fff0f5;
+      --orange: #f26b38;
+      --orange-soft: #fff1e9;
+      --green: #287a55;
+      --green-soft: #edf8f2;
+      --shadow: 0 18px 45px rgba(23, 42, 70, .10);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(247, 167, 187, .26), transparent 28rem),
+        radial-gradient(circle at 96% 3%, rgba(0, 167, 165, .18), transparent 30rem),
+        linear-gradient(180deg, #fffaf4 0%, #fff 46%, #fffaf4 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0 58px;
+      color: #fff;
+      background: linear-gradient(132deg, #172a46 0%, #1b4966 54%, #00a7a5 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .hero::before { width: 340px; height: 340px; right: -130px; top: -130px; }
+    .hero::after { width: 230px; height: 230px; right: 170px; bottom: -130px; }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .7fr); gap: 34px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #9ff2ec;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    h1 { margin: 14px 0 18px; font-size: clamp(36px, 6vw, 66px); line-height: 1.12; letter-spacing: -.035em; }
+    .hero-copy { max-width: 760px; margin: 0; color: #dcecf0; font-size: 17px; }
+    .hero-card {
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 24px;
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+      backdrop-filter: blur(12px);
+    }
+    .hero-card h2 { margin: 0 0 12px; color: #fff; font-size: 24px; }
+    .hero-card ul { margin: 0; padding-left: 1.2em; color: #e9f6f8; }
+
+    main { padding: 42px 0 82px; }
+    .section-head { margin-bottom: 20px; }
+    h2 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.22; letter-spacing: -.02em; }
+    .lead { margin: 6px 0 0; color: var(--muted); }
+
+    .grid { display: grid; gap: 20px; }
+    .page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .page-card {
+      display: grid;
+      gap: 14px;
+      min-height: 245px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .page-card:hover { transform: translateY(-3px); box-shadow: 0 24px 55px rgba(23, 42, 70, .14); }
+    .page-card.accent { border-top: 6px solid var(--teal); }
+    .page-card.orange { border-top: 6px solid var(--orange); }
+    .page-card.pink { border-top: 6px solid var(--pink); }
+    .page-card.navy { border-top: 6px solid var(--navy); }
+    .page-card.green { border-top: 6px solid var(--green); }
+    .page-no {
+      display: inline-grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 16px;
+      font-weight: 950;
+    }
+    .page-card h3 { margin: 0; font-size: 27px; line-height: 1.25; }
+    .page-card p { margin: 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #075e58;
+      background: var(--teal-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .tag.orange { color: #94431e; background: var(--orange-soft); }
+    .tag.pink { color: #8a2945; background: var(--pink-soft); }
+    .tag.green { color: #1d6846; background: var(--green-soft); }
+
+    .route {
+      margin-top: 34px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .route h3 { margin: 0 0 14px; font-size: 23px; }
+    .steps { display: grid; gap: 10px; }
+    .step {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .time { color: var(--orange); font-weight: 950; }
+    footer { padding: 34px 0; border-top: 1px solid var(--line); color: var(--muted); background: #fff; font-size: 13px; }
+
+    @media (max-width: 860px) {
+      .hero-inner, .page-grid { grid-template-columns: 1fr; }
+      .step { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Student Home</span>
+        <h1>AI×Canva<br>画像編集マネタイズ同行</h1>
+        <p class="hero-copy">講座当日に見る受講生用ホームです。デザイン基礎、ポートフォリオ3作品制作、ココナラ出品、ランサーズ商品作成まで、順番に進めます。</p>
+      </div>
+      <aside class="hero-card">
+        <h2>今日やること</h2>
+        <ul>
+          <li>売れる画像に必要なデザイン基礎を学ぶ</li>
+          <li>ポートフォリオ用の3作品を作る</li>
+          <li>自分の商品内容を決める</li>
+          <li>ココナラ・ランサーズの販売ページを作る</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <div class="section-head">
+        <h2>講座ページ一覧</h2>
+        <p class="lead">上から順番に進めます。必要なページをクリックしてください。</p>
+      </div>
+
+      <div class="grid page-grid">
+        <a class="page-card accent" href="ai_image_editing_student_lp.html#start">
+          <span class="page-no">01</span>
+          <div>
+            <h3>はじめに・全体ロードマップ</h3>
+            <p>今日のゴール、3時間の進行、ジャンル決定、3作品の考え方を確認します。</p>
+          </div>
+          <div class="tags"><span class="tag">進行</span><span class="tag">ジャンル決定</span><span class="tag">3作品設計</span></div>
+        </a>
+
+        <a class="page-card orange" href="ai_image_editing_student_lp.html#design">
+          <span class="page-no">02</span>
+          <div>
+            <h3>デザインについて</h3>
+            <p>OHACO18の記事は参考リンクとして確認しつつ、近接・整列・反復・対比と、余白・配色・フォントを講座用に学びます。</p>
+          </div>
+          <div class="tags"><span class="tag orange">4大原則</span><span class="tag orange">余白</span><span class="tag orange">セールスデザイン</span></div>
+        </a>
+
+        <a class="page-card pink" href="ai_image_portfolio_student_prompts.html">
+          <span class="page-no">03</span>
+          <div>
+            <h3>ポートフォリオ3作品を作る</h3>
+            <p>参考画像を見てから、Image 2.0で講座告知サムネ、Brain風サムネ、Kindle/eBook表紙を作り、Canvaで整えます。</p>
+          </div>
+          <div class="tags"><span class="tag pink">Image 2.0</span><span class="tag pink">参考画像付き</span><span class="tag pink">Canva修正</span></div>
+        </a>
+
+        <a class="page-card navy" href="ai_image_editing_student_lp.html#service">
+          <span class="page-no">04</span>
+          <div>
+            <h3>自分の出品物を作る</h3>
+            <p>価格、納期、修正回数、納品形式、対応しないことを決め、自分の商品内容を固めます。</p>
+          </div>
+          <div class="tags"><span class="tag">商品設計</span><span class="tag">価格</span><span class="tag">納品形式</span></div>
+        </a>
+
+        <a class="page-card green" href="ai_image_editing_student_lp.html#coconala-listing">
+          <span class="page-no">05</span>
+          <div>
+            <h3>ココナラ販売ページを作る</h3>
+            <p>タイトル、キャッチコピー、サービス説明文、購入時のお願い、FAQを作って下書き保存します。</p>
+          </div>
+          <div class="tags"><span class="tag green">ココナラ</span><span class="tag green">出品文</span><span class="tag green">FAQ</span></div>
+        </a>
+
+        <a class="page-card orange" href="ai_image_editing_student_lp.html#lancers-listing">
+          <span class="page-no">06</span>
+          <div>
+            <h3>ランサーズ商品ページを作る</h3>
+            <p>ランサーズのパッケージ向けに、検索されるタイトル、画像サイズ、販売ページの見せ方を整えます。</p>
+          </div>
+          <div class="tags"><span class="tag orange">ランサーズ</span><span class="tag orange">パッケージ</span><span class="tag orange">販売ページ</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="route">
+      <h3>おすすめの進め方</h3>
+      <div class="steps">
+        <div class="step"><div class="time">0:00</div><div>ロードマップとジャンルを決める</div></div>
+        <div class="step"><div class="time">0:40</div><div>デザインについて学ぶ。近接・整列・反復・対比、余白、配色を確認する</div></div>
+        <div class="step"><div class="time">0:55</div><div>ポートフォリオ3作品をImage 2.0で生成し、Canvaで直す</div></div>
+        <div class="step"><div class="time">1:30</div><div>自分の出品物、価格、納期、修正回数を決める</div></div>
+        <div class="step"><div class="time">2:10</div><div>ココナラ・ランサーズの販売ページを作る</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">AI×Canva画像編集マネタイズ同行｜受講生ホーム</div>
+  </footer>
+</body>
+</html>

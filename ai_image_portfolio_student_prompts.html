@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI×Canva画像編集マネタイズ同行 生徒用サンプル作成プロンプト集">
+  <title>生徒用｜ポートフォリオ3作品サンプル作成プロンプト</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #fffaf4;
+      --surface: #ffffff;
+      --line: #e7e2dc;
+      --navy: #172a46;
+      --teal: #00a7a5;
+      --teal-dark: #007b79;
+      --teal-soft: #e8f8f6;
+      --pink: #f7a7bb;
+      --pink-soft: #fff0f5;
+      --orange: #f26b38;
+      --orange-soft: #fff1e9;
+      --green: #287a55;
+      --green-soft: #edf8f2;
+      --red: #c63b45;
+      --red-soft: #fff0f1;
+      --shadow: 0 18px 45px rgba(23, 42, 70, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(247, 167, 187, .25), transparent 26rem),
+        radial-gradient(circle at 96% 3%, rgba(0, 167, 165, .16), transparent 30rem),
+        linear-gradient(180deg, #fffaf4 0%, #fff 46%, #fffaf4 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: #006f83; }
+    button, textarea { font: inherit; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+
+    .hero {
+      padding: 62px 0 54px;
+      color: #fff;
+      background: linear-gradient(132deg, #172a46 0%, #1b4966 54%, #00a7a5 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .hero::before { width: 320px; height: 320px; right: -110px; top: -120px; }
+    .hero::after { width: 230px; height: 230px; right: 160px; bottom: -130px; }
+    .hero-inner { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #9ff2ec;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .13em;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    h1 { margin: 14px 0 16px; font-size: clamp(34px, 6vw, 62px); line-height: 1.12; letter-spacing: -.035em; }
+    .hero-copy { max-width: 780px; margin: 0; color: #dcecf0; font-size: 17px; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 244, .95);
+      backdrop-filter: blur(14px);
+    }
+    .toolbar-inner { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .nav { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 900; }
+    .print-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 12px;
+      color: #fff;
+      background: var(--navy);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    main { padding: 40px 0 78px; }
+    section { scroll-margin-top: 82px; margin-bottom: 48px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+    .section-no {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 16px;
+      font-weight: 950;
+    }
+    h2 { margin: 0; font-size: clamp(25px, 4vw, 38px); line-height: 1.25; letter-spacing: -.02em; }
+    .lead { margin: 5px 0 0; color: var(--muted); }
+    h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.45; }
+    h4 { margin: 18px 0 8px; font-size: 16px; }
+    p { margin: 8px 0 13px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 1.35em; }
+
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .card.accent { border-top: 5px solid var(--teal); }
+    .card.orange { border-top: 5px solid var(--orange); }
+    .card.pink { border-top: 5px solid var(--pink); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #075e58;
+      background: var(--teal-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .tag.orange { color: #94431e; background: var(--orange-soft); }
+    .tag.pink { color: #8a2945; background: var(--pink-soft); }
+    .tag.green { color: #1d6846; background: var(--green-soft); }
+
+    .callout {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border-left: 5px solid var(--teal);
+      border-radius: 0 14px 14px 0;
+      background: var(--teal-soft);
+    }
+    .callout.warning { border-color: var(--orange); background: var(--orange-soft); }
+    .callout.danger { border-color: var(--red); background: var(--red-soft); }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    .copybox {
+      position: relative;
+      margin: 14px 0 22px;
+      padding: 18px;
+      border: 1px solid #cad6da;
+      border-radius: 16px;
+      background: #f9fcfc;
+      box-shadow: 0 10px 25px rgba(23, 42, 70, .05);
+    }
+    .copybox-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .copybox-title { font-weight: 950; }
+    .copy-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 12px;
+      color: #fff;
+      background: var(--teal);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 850;
+    }
+    .copy-text {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      border: 0;
+      outline: 0;
+      color: #203047;
+      background: transparent;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+    .copy-text.short { min-height: 128px; }
+
+    .links {
+      display: grid;
+      gap: 10px;
+    }
+    .links a {
+      display: block;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fff;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(23,42,70,.05);
+    }
+    .links strong { display: block; color: var(--navy); }
+    .links small { color: var(--muted); }
+
+    .reference-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .reference-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .reference-card figure { margin: 0; }
+    .reference-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: #f6f8f9;
+    }
+    .reference-card.cover img {
+      object-fit: contain;
+      background: linear-gradient(135deg, #071a2f, #10243d);
+    }
+    .reference-card figcaption {
+      padding: 15px 17px 18px;
+    }
+    .reference-card figcaption strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--navy);
+    }
+    .reference-card figcaption small {
+      display: block;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    footer { padding: 30px 0; border-top: 1px solid var(--line); color: var(--muted); background: #fff; font-size: 13px; }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .reference-gallery { grid-template-columns: 1fr; }
+      .toolbar-inner { align-items: stretch; flex-direction: column; padding: 10px 0; }
+      .print-btn { align-self: flex-start; }
+      .section-head { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      .toolbar, .copy-btn, .print-btn { display: none !important; }
+      body { background: #fff; }
+      .hero { color: var(--ink); background: #fff; border-bottom: 2px solid var(--line); }
+      .hero-copy { color: var(--ink); }
+      .card, .copybox { box-shadow: none; break-inside: avoid; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <span class="eyebrow">STUDENT PROMPT SHEET</span>
+      <h1>ポートフォリオ3作品<br>サンプル作成プロンプト</h1>
+      <p class="hero-copy">このページは、生徒さんが当日そのまま使うためのプロンプト集です。下の3種類の作品をすべて作り、ChatGPTのImage 2.0で生成した画像をCanvaで修正してポートフォリオに掲載します。</p>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <nav class="nav" aria-label="ページ内メニュー">
+        <a href="ai_image_editing_student_home.html">講座ホーム</a>
+        <a href="#flow">流れ</a>
+        <a href="#image2-samples">参考画像</a>
+        <a href="#sample1">作品1</a>
+        <a href="#sample2">作品2</a>
+        <a href="#sample3">作品3</a>
+        <a href="#reference">見本リンク</a>
+        <a href="#review">レビュー</a>
+        <a href="#check">チェック</a>
+      </nav>
+      <button class="print-btn" type="button" onclick="window.print()">印刷 / PDF保存</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="flow">
+      <div class="section-head">
+        <div class="section-no">01</div>
+        <div><h2>3種類の作品を作ってみましょう</h2><p class="lead">AIで3作品の完成イメージを作り、Canvaで仕事品質に整えます。</p></div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card accent">
+          <span class="tag">STEP 1</span>
+          <h3>3つ順番にコピー</h3>
+          <p>作品1、作品2、作品3のプロンプトを順番にImage 2.0へ貼ります。</p>
+        </div>
+        <div class="card orange">
+          <span class="tag orange">STEP 2</span>
+          <h3>3枚生成する</h3>
+          <p>テキスト入り画像を3枚出します。完璧でなくてOK、まずは形にします。</p>
+        </div>
+        <div class="card pink">
+          <span class="tag pink">STEP 3</span>
+          <h3>Canvaで整える</h3>
+          <p>Magic Layersなどで文字・余白・配置を直し、3作品をポートフォリオ用に仕上げます。</p>
+        </div>
+      </div>
+
+      <div class="callout warning">
+        <strong>大事な注意</strong>
+        参考画像を使う場合は、構図・余白・文字の強弱だけを参考にします。ロゴ、写真、文章、既存デザインをそのままコピーして使わないでください。
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">共通：参考画像を添付して作る時のプロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">添付した参考画像の「構図・余白・文字の強弱・視線誘導」だけを参考にして、別デザインとして新しく作成してください。
+既存デザインの完全コピー、ロゴ、固有ブランド、人物写真、文章の流用はしないでください。
+
+目的：[講座告知／教材販売／Kindle表紙]
+ターゲット：[誰に向けた画像か]
+画像サイズ：[16:9／縦長1600×2560px]
+雰囲気：[明るい／実写広告風／高級感／セールスデザインなど]
+配色：[使いたい色]
+
+画像内に入れる文字は以下だけにしてください。
+メインタイトル：[ここに入れる]
+サブコピー：[ここに入れる]
+補足情報：[日時、特典、価格、対象者など]
+CTA：[LINEで申し込む／今すぐ読む など]
+
+条件：
+・日本語テキスト入りで生成
+・文字は大きく、スマホでも読めるように
+・余白を広めに取る
+・文字数を増やしすぎない
+・あとでCanvaで文字修正する前提なので、レイアウトと雰囲気を優先
+・余計な文字、架空ロゴ、透かし、署名は入れない</textarea>
+      </div>
+    </section>
+
+    <section id="image2-samples">
+      <div class="section-head">
+        <div class="section-no">02</div>
+        <div><h2>Image 2.0参考画像</h2><p class="lead">まずは、この3種類の完成イメージを見てからプロンプトを使います。</p></div>
+      </div>
+
+      <div class="callout">
+        <strong>参考画像の見方</strong>
+        完全一致を目指すのではなく、構図、余白、文字の優先順位、CTAの見せ方を参考にします。AIで土台を作り、Canvaで文字・余白・細部を整えるのが今回の実践です。
+      </div>
+
+      <div class="reference-gallery">
+        <article class="reference-card cover">
+          <figure>
+            <img src="ai_image_reference_assets/sample1_seminar_thumbnail.png" alt="作品1 講座告知サムネイルのImage 2.0参考画像">
+            <figcaption>
+              <strong>作品1：講座・告知サムネイル</strong>
+              <small>実写風の架空人物を使い、信頼感と申込導線を見せる告知画像です。</small>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="reference-card">
+          <figure>
+            <img src="ai_image_reference_assets/sample2_brain_thumbnail.png" alt="作品2 Brain風販売サムネイルのImage 2.0参考画像">
+            <figcaption>
+              <strong>作品2：Brain風販売サムネイル</strong>
+              <small>暗背景、発光感、金バッジ、CTAでクリックされやすい教材感を出します。</small>
+            </figcaption>
+          </figure>
+        </article>
+        <article class="reference-card">
+          <figure>
+            <img src="ai_image_reference_assets/sample3_kindle_cover.png" alt="作品3 Kindle電子書籍表紙のImage 2.0参考画像">
+            <figcaption>
+              <strong>作品3：Kindle/eBook表紙</strong>
+              <small>「売れる」を主役にしたセールスデザイン型の電子書籍表紙です。</small>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="sample1">
+      <div class="section-head">
+        <div class="section-no">03</div>
+        <div><h2>作品1：講座・告知サムネイル</h2><p class="lead">実写広告写真風の架空女性を使い、信頼感のある告知画像を作ります。</p></div>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品1 Image 2.0生成プロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">16:9の講座告知サムネイルを、日本語テキスト入りで作成してください。
+Canvaで後から文字・余白・配置を修正する前提なので、レイアウトがきれいで、文字の置き場所が分かりやすい画像にしてください。
+
+用途：講座・セミナー告知サムネイル
+ターゲット：AIやCanvaに興味がある初心者
+雰囲気：今っぽい、実写広告風、清潔感、初心者向け、信頼感がある
+配色：白、ミント、淡いピンク、ネイビー
+構図：左側に大きなタイトル、右側に実写風の架空女性、下部にCTAボタン
+
+人物指定：
+・実在人物に似せない、架空の成人女性
+・30代前半の日本人女性風
+・自然な笑顔で、親しみやすく信頼感がある
+・明るいオフィスまたは白背景で撮影した広告写真風
+・白いブラウスまたは淡いミントのジャケット
+・胸上から腰上のポートレート
+・ノートPCまたはタブレットは机の上に置くか、軽く持つ程度
+・手指を大きくアップで写さない
+・視線はカメラ目線
+・肌や髪は自然で、過度に加工しすぎない
+
+画像内テキストは以下だけにしてください。
+メインタイトル：AI×Canva 画像編集勉強会
+サブコピー：初心者向け・無料開催
+補足：7/20 20:00｜定員30名
+CTA：LINEで申し込む
+
+条件：
+・日本語文字を大きく読みやすく
+・スマホ表示でも読める太字
+・余白を広めに取る
+・文字と人物を重ねない
+・人物は写真のようにリアルにする
+・アニメ、漫画、イラスト、3D、アイコン風にしない
+・AIっぽい不自然な手や顔にならないようにする
+・余計な文字、架空ロゴ、透かし、署名は入れない
+・実写広告サムネイル風のデザイン</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品1 参考画像ありプロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">添付した参考サムネイルの構図・文字の大きさ・余白・視線誘導だけを参考にして、別デザインとして講座告知サムネイルを作成してください。
+既存デザインの完全コピー、ロゴ、人物写真、文章の流用はしないでください。
+
+サイズ：16:9
+用途：講座・セミナー告知
+ターゲット：AIやCanvaに興味がある初心者
+雰囲気：今っぽい、実写広告風、清潔感、信頼感、初心者向け
+
+人物指定：
+・参考画像の人物をコピーしない
+・実在人物に似せない、架空の成人女性
+・30代前半の日本人女性風
+・自然な笑顔、カメラ目線
+・明るいオフィスで撮影した広告写真風
+・胸上から腰上のポートレート
+・ノートPCまたはタブレットは机の上に置くか、軽く持つ程度
+・手指を大きくアップで写さない
+・アニメ、漫画、イラスト、3D、アイコン風にしない
+
+画像内テキスト：
+AI×Canva 画像編集勉強会
+初心者向け・無料開催
+7/20 20:00｜定員30名
+LINEで申し込む
+
+参考画像から取り入れること：
+・文字の優先順位
+・人物や素材の配置バランス
+・CTAの見せ方
+・余白の取り方
+・実写サムネイルらしい信頼感
+
+参考画像から取り入れないこと：
+・同じロゴ
+・同じ写真
+・同じ配色の完全再現
+・同じ文章のコピー</textarea>
+      </div>
+    </section>
+
+    <section id="sample2">
+      <div class="section-head">
+        <div class="section-no">04</div>
+        <div><h2>作品2：Brain風販売サムネイル</h2><p class="lead">暗背景、発光感、金バッジ、編集画面で、クリックされやすい教材サムネを作ります。</p></div>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品2 Image 2.0生成プロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">16:9のBrain風・有料コンテンツ販売サムネイルを、日本語テキスト入りで作成してください。
+かなり目立つ、ギラッとした高単価教材風のデザインにしてください。
+Canvaで後から文字・余白・配置を修正する前提ですが、まずは完成度の高い販売サムネイルとして出力してください。
+
+用途：Brain風の有料コンテンツ販売サムネイル
+テーマ：AI画像編集で収益化する初心者向け講座
+ターゲット：AI副業、画像編集、Canvaマネタイズに興味がある初心者
+雰囲気：高級感、強い訴求、ギラッと目立つ、収益化、教材販売、デジタル感
+配色：濃いネイビー、黒、ミントグリーン、白、ゴールド
+背景：暗いネイビーのグラデーション、光のライン、デジタル粒子、薄いグリッド、少し未来感
+構図：左側に大きなタイトル、右側にAI画像編集ツール風の画面、右上にゴールドの特典バッジ、下部に大きなCTAボタン
+
+画像内テキストは以下だけにしてください。
+メインタイトル：はじめての AI画像編集 収益化講座
+サブコピー：Canva×AIで売れる画像制作を学ぶ
+バッジ：10大特典
+CTA：今すぐ読む
+
+条件：
+・メインタイトルを最も大きく、白太字で強く目立たせる
+・「AI」はミントグリーンで発光感を出す
+・文字に軽い立体感、光沢、シャドウを入れる
+・右側に画像編集ソフト風のUI、サムネイル画像、カーソル、調整パネルを配置
+・右下に上昇グラフ、コイン、光のラインを入れて収益化感を出す
+・ゴールドの丸い「10大特典」バッジを右上に置く
+・CTAボタンはミントグリーンで大きく、押したくなる見た目にする
+・全体は高級教材・Brain販売ページのようにインパクト重視
+・ただし怪しすぎず、読みやすさと信頼感は残す
+
+避けること：
+・文字を増やしすぎない
+・小さすぎる文字を入れない
+・実在サービスのロゴを入れない
+・人物写真は入れない
+・余計な文字、架空ロゴ、透かし、署名は入れない
+・参考画像の完全コピーにはしない
+・誇大表現や成果保証の表現は入れない</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品2 参考画像ありプロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">添付したBrain風サムネイルの「ギラッとした雰囲気・構図・文字の強弱・特典バッジの見せ方・暗背景の光沢感」だけを参考にして、別デザインとして有料コンテンツ販売サムネイルを作成してください。
+既存デザインの完全コピー、ロゴ、固有ブランド、人物写真、文章の流用はしないでください。
+
+サイズ：16:9
+用途：有料コンテンツ販売サムネイル
+ターゲット：AI副業やAI画像編集に興味がある初心者
+雰囲気：高級感、強い訴求、ギラッと目立つ、収益化、教材販売、デジタル感
+配色：濃いネイビー、黒、ミントグリーン、白、ゴールド
+背景：暗いネイビーのグラデーション、光のライン、デジタル粒子、薄いグリッド
+構図：左側に大きなタイトル、右側にAI画像編集ツール風の画面、右上にゴールドの特典バッジ、下部に大きなCTAボタン
+
+画像内テキスト：
+はじめての AI画像編集 収益化講座
+Canva×AIで売れる画像制作を学ぶ
+10大特典
+今すぐ読む
+
+参考画像から取り入れること：
+・販売サムネらしいタイトルの圧
+・暗背景と発光感
+・ゴールド特典バッジ
+・編集画面風UI、カーソル、調整パネル
+・収益化を連想させるグラフやコイン
+・大きいCTAボタン
+・背景と文字の強いコントラスト
+
+参考画像から取り入れないこと：
+・同じロゴや人物
+・同じ文章
+・同じ配色の完全コピー
+・誇大表現や成果保証の表現</textarea>
+      </div>
+    </section>
+
+    <section id="sample3">
+      <div class="section-head">
+        <div class="section-no">05</div>
+        <div><h2>作品3：Kindle/eBook表紙</h2><p class="lead">「読みたい」「買いたい」と思わせる、セールスデザイン型の表紙を作ります。</p></div>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品3 Image 2.0生成プロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">Kindle/eBook表紙の縦長デザインを、日本語テキスト入りで必ず作成してください。
+単なる教材っぽい表紙ではなく、思わず買いたくなるセールスデザインの表紙にしてください。
+この後CanvaのMagic Layers等で文字を修正する前提ですが、まずはポートフォリオに載せても恥ずかしくない完成度の高い表紙として出力してください。
+
+用途：Kindle/eBook表紙
+サイズ：縦長、1600×2560px比率
+ターゲット：AIやCanvaを使って、告知画像・サムネイル制作を仕事にしたい初心者
+目的：この本を読むと「売れる告知画像を自分で作れそう」と感じてもらい、購入したくなる表紙にする
+ジャンル：AI活用、Canva、画像編集、マネタイズ、初心者向け実用書
+
+デザインの方向性：
+・セールスデザインを意識した実用書表紙
+・高級感と信頼感がある
+・ビジネス書、実用書、Kindleランキング上位にありそうな見た目
+・濃いネイビー、白、ミントグリーン、ゴールドを使う
+・背景は暗めの上品なグラデーション
+・光のライン、細い金ライン、薄いグリッド、デジタル感を少し入れる
+・ただしBrain風サムネほどギラギラさせすぎない
+・Kindle表紙として読みやすく、上品で洗練された印象
+・右下または中央下に、Canva編集画面やサムネイル制作を連想する小さなビジュアルを入れる
+
+画像内テキストは以下だけにしてください。
+上部帯：初心者向け・実践ガイド
+メインタイトル：売れる告知画像の作り方
+サブタイトル：ChatGPT×Canvaで仕事につながる画像編集を学ぶ
+ベネフィット帯：AI初心者でも今日から作れる
+著者名：SAMPLE 著
+
+条件：
+・日本語テキスト入りで必ず生成
+・メインタイトル「売れる告知画像の作り方」を最も大きくする
+・「売れる」を特に目立たせる
+・ChatGPT×Canvaはサブタイトルとして読みやすく配置
+・上部に細い帯を入れて「初心者向け・実践ガイド」を表示
+・中央にタイトル、下部にベネフィット帯と著者名
+・余白をしっかり取り、プロの実用書表紙に見えるようにする
+・文字は大きく、スマホのKindle一覧でも読めるようにする
+・背景と文字のコントラストを強くする
+・装飾は入れすぎず、売れる・信頼できる・読みやすいを優先する
+
+避けること：
+・「画像編集入門」だけを大きくする単調な表紙
+・文字だけを大きく並べた素人っぽいデザイン
+・情報を詰め込みすぎること
+・安っぽい無料教材風
+・アニメ風、かわいすぎる雰囲気
+・実在サービスのロゴを入れること
+・余計な英語、透かし、署名、架空ロゴを入れること
+・読めない小さい文字を入れること</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：作品3 参考画像ありプロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">添付したKindle/eBook表紙の「売れそうに見えるタイトル配置・余白・配色バランス・高級感・視線誘導」だけを参考にして、別デザインとして新しい電子書籍表紙を作成してください。
+既存表紙の完全コピー、著者名、ロゴ、写真、文章の流用はしないでください。
+
+サイズ：縦長、1600×2560px比率
+用途：Kindle/eBook表紙
+ターゲット：AIやCanvaを使って、告知画像・サムネイル制作を仕事にしたい初心者
+目的：この本を読むと「売れる告知画像を自分で作れそう」と感じてもらい、購入したくなる表紙にする
+雰囲気：セールスデザイン、信頼感、高級感、実用書、初心者向け、洗練された印象
+配色：濃いネイビー、白、ミントグリーン、ゴールド
+構図：上部に細いジャンル帯、中央に大きなタイトル、下部にサブタイトル、ベネフィット帯、著者名
+
+画像内テキスト：
+初心者向け・実践ガイド
+売れる告知画像の作り方
+ChatGPT×Canvaで仕事につながる画像編集を学ぶ
+AI初心者でも今日から作れる
+SAMPLE 著
+
+参考画像から取り入れること：
+・買いたくなるタイトル階層
+・余白の取り方
+・高級感のある配色
+・「売れる」という言葉の目立たせ方
+・ベネフィット帯の見せ方
+・著者名の置き方
+
+参考画像から取り入れないこと：
+・同じタイトル
+・同じ著者名
+・同じ写真やアイコン
+・同じ装飾の完全コピー</textarea>
+      </div>
+    </section>
+
+    <section id="reference">
+      <div class="section-head">
+        <div class="section-no">06</div>
+        <div><h2>見本リンク</h2><p class="lead">参考画像を探す時に使います。丸コピーではなく、構図や見せ方を学ぶために見ます。</p></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card accent">
+          <span class="tag">講座・YouTube系</span>
+          <h3>サムネイル見本</h3>
+          <div class="links">
+            <a href="https://www.youtube.com/results?search_query=AI%E5%89%AF%E6%A5%AD" target="_blank" rel="noopener"><strong>YouTube検索：AI副業</strong><small>サムネイルの文字量、人物配置、煽りすぎない訴求の参考</small></a>
+            <a href="https://www.youtube.com/results?search_query=Canva+%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB+%E4%BD%9C%E3%82%8A%E6%96%B9" target="_blank" rel="noopener"><strong>YouTube検索：Canvaサムネイル</strong><small>講座・解説系サムネの構図、実写人物、タイトル配置の参考</small></a>
+            <a href="https://www.pinterest.jp/search/pins/?q=YouTube%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3" target="_blank" rel="noopener"><strong>Pinterest検索：YouTubeサムネイル デザイン</strong><small>サムネイルの構図、配色、文字の見せ方を一覧で探す</small></a>
+            <a href="https://www.youtube.com/feed/trending" target="_blank" rel="noopener"><strong>YouTube急上昇</strong><small>今っぽい文字の強さや視線誘導の参考</small></a>
+          </div>
+        </div>
+        <div class="card orange">
+          <span class="tag orange">販売サムネ系</span>
+          <h3>Brain風見本</h3>
+          <div class="links">
+            <a href="https://brain-market.com/search?q=AI" target="_blank" rel="noopener"><strong>Brain検索：AI</strong><small>AI教材の販売サムネ、金額感、特典バッジ、強いタイトルの参考</small></a>
+            <a href="https://brain-market.com/search?q=%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3" target="_blank" rel="noopener"><strong>Brain検索：デザイン</strong><small>デザイン系・画像制作系コンテンツの見せ方の参考</small></a>
+            <a href="https://www.pinterest.jp/search/pins/?q=%E6%95%99%E6%9D%90%20%E3%82%B5%E3%83%A0%E3%83%8D%E3%82%A4%E3%83%AB%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3" target="_blank" rel="noopener"><strong>Pinterest検索：教材サムネイル デザイン</strong><small>販売サムネ、特典バッジ、強いタイトルの参考</small></a>
+            <a href="https://note.com/search?context=note&q=AI%E5%89%AF%E6%A5%AD&sort=popular" target="_blank" rel="noopener"><strong>note検索：AI副業</strong><small>有料記事・教材系アイキャッチの参考</small></a>
+          </div>
+        </div>
+        <div class="card pink">
+          <span class="tag pink">電子書籍系</span>
+          <h3>Kindle表紙見本</h3>
+          <div class="links">
+            <a href="https://www.amazon.co.jp/gp/bestsellers/digital-text/" target="_blank" rel="noopener"><strong>Amazon Kindle本ランキング</strong><small>売れている本のタイトル設計や表紙感の参考</small></a>
+            <a href="https://www.amazon.co.jp/s?k=Canva&i=digital-text" target="_blank" rel="noopener"><strong>Amazon Kindle検索：Canva</strong><small>実用書・入門書の表紙タイトル、帯、著者名配置の参考</small></a>
+            <a href="https://www.pinterest.jp/search/pins/?q=Kindle%E8%A1%A8%E7%B4%99%20%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3" target="_blank" rel="noopener"><strong>Pinterest検索：Kindle表紙 デザイン</strong><small>電子書籍表紙のタイトル階層、帯、配色の参考</small></a>
+            <a href="https://booklog.jp/ranking/weekly" target="_blank" rel="noopener"><strong>ブクログ：週間ランキング</strong><small>書籍表紙が一覧で見られるので、ジャンル感や表紙の強さの参考</small></a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag green">公式仕様</span>
+          <h3>サイズ確認</h3>
+          <div class="links">
+            <a href="https://support.google.com/youtube/answer/72431?hl=ja" target="_blank" rel="noopener"><strong>YouTube カスタムサムネイル</strong><small>形式・サイズ・ポリシー確認</small></a>
+            <a href="https://kdp.amazon.com/en_US/help/topic/G200645690" target="_blank" rel="noopener"><strong>Amazon KDP eBook cover image criteria</strong><small>Kindle表紙の仕様確認</small></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="review">
+      <div class="section-head">
+        <div class="section-no">07</div>
+        <div><h2>生成後のレビュー</h2><p class="lead">できた画像をCanvaで直す前に、AIに改善点を聞きます。</p></div>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：生成画像レビュー用プロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">あなたは画像デザインの添削者です。
+添付した画像を、ポートフォリオに載せる前提でレビューしてください。
+
+画像の用途：[講座告知サムネ／販売サムネ／Kindle表紙]
+ターゲット：[ターゲット]
+目的：[申込／クリック／購入／信頼感など]
+
+レビュー観点：
+1. 一番見せたい言葉が最初に目に入るか
+2. ターゲットに合った雰囲気か
+3. 文字がスマホ表示でも読めるか
+4. 余白と整列は整っているか
+5. 色数やフォント数が多すぎないか
+6. セールスデザインとして「欲しい」「読みたい」「申し込みたい」と思えるか
+7. Canvaで直すなら、どこから直すべきか
+
+出力は、良い点3つ、改善点3つ、今すぐ直す順番でお願いします。</textarea>
+      </div>
+    </section>
+
+    <section id="check">
+      <div class="section-head">
+        <div class="section-no">08</div>
+        <div><h2>Canva修正チェック</h2><p class="lead">Image 2.0で作ったあと、最後は手で整えます。</p></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card accent">
+          <h3>Canvaで直すところ</h3>
+          <ul>
+            <li>誤字・読みにくい文字</li>
+            <li>文字の大きさと行間</li>
+            <li>外側の余白</li>
+            <li>タイトル・サブコピー・CTAの整列</li>
+            <li>人物や素材と文字の重なり</li>
+            <li>スマホで読めるか</li>
+          </ul>
+        </div>
+        <div class="card orange">
+          <h3>ポートフォリオ掲載文</h3>
+          <div class="copybox">
+            <div class="copybox-head"><div class="copybox-title">コピー：掲載文テンプレ</div><button class="copy-btn" type="button">コピー</button></div>
+            <textarea class="copy-text short">【架空サンプル】
+AI画像生成とCanva編集で制作した画像サンプルです。
+目的：[申込／クリック／購入]
+担当範囲：構成案作成、画像生成、Canvaでの文字修正・余白調整
+使用ツール：ChatGPT Image 2.0、Canva</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <strong>掲載前の注意</strong>
+        架空サンプルは「架空サンプル」と明記します。実在企業名、実在人物に似た顔、権利不明の素材、既存デザインの丸コピーは使いません。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">AI×Canva画像編集マネタイズ同行｜生徒用サンプル作成プロンプト</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const box = button.closest(".copybox");
+        const textarea = box.querySelector(".copy-text");
+        textarea.select();
+        textarea.setSelectionRange(0, textarea.value.length);
+        try {
+          await navigator.clipboard.writeText(textarea.value);
+          button.textContent = "コピー済み";
+          setTimeout(() => button.textContent = "コピー", 1400);
+        } catch (error) {
+          document.execCommand("copy");
+          button.textContent = "コピー済み";
+          setTimeout(() => button.textContent = "コピー", 1400);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

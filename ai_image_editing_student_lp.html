@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI×Canva画像編集マネタイズ同行の受講生用LP兼ワークブック">
+  <title>AI×Canva画像編集マネタイズ同行｜受講生用ワークブック</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --paper: #fffaf4;
+      --surface: #ffffff;
+      --line: #e7e2dc;
+      --navy: #172a46;
+      --blue: #2166f3;
+      --cyan: #00a7a5;
+      --cyan-soft: #e8f8f6;
+      --pink: #f7a7bb;
+      --pink-soft: #fff0f5;
+      --orange: #f26b38;
+      --orange-soft: #fff1e9;
+      --green: #287a55;
+      --green-soft: #edf8f2;
+      --yellow: #f5cf67;
+      --red: #c63b45;
+      --red-soft: #fff0f1;
+      --shadow: 0 18px 45px rgba(23, 42, 70, .10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 0% 0%, rgba(247, 167, 187, .24), transparent 28rem),
+        radial-gradient(circle at 96% 3%, rgba(0, 167, 165, .15), transparent 30rem),
+        linear-gradient(180deg, #fffaf4 0%, #fff 42%, #fffaf4 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+
+    a { color: #006f83; }
+    button, textarea, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 70px 0 58px;
+      color: #fff;
+      background: linear-gradient(132deg, #172a46 0%, #1b4966 52%, #00a7a5 100%);
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .16);
+    }
+    .hero::before { width: 360px; height: 360px; right: -130px; top: -130px; }
+    .hero::after { width: 220px; height: 220px; right: 170px; bottom: -130px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, .7fr); gap: 34px; align-items: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #9ff2ec;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+    h1 { margin: 14px 0 18px; font-size: clamp(36px, 6vw, 66px); line-height: 1.12; letter-spacing: -.035em; }
+    .hero-copy { max-width: 760px; margin: 0 0 24px; color: #dcecf0; font-size: 17px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 13px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      font-size: 14px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+    .hero-card {
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 24px;
+      background: rgba(255,255,255,.12);
+      box-shadow: 0 20px 50px rgba(0,0,0,.12);
+      backdrop-filter: blur(12px);
+    }
+    .hero-card h2 { color: #fff; }
+    .hero-card ul { margin: 14px 0 0; padding-left: 1.2em; color: #e9f6f8; }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 250, 244, .95);
+      backdrop-filter: blur(14px);
+    }
+    .toolbar-inner { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .nav { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a { color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 900; }
+    .print-btn {
+      flex: 0 0 auto;
+      border: 0;
+      border-radius: 11px;
+      padding: 8px 12px;
+      color: #fff;
+      background: var(--navy);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    main { padding: 42px 0 80px; }
+    section { scroll-margin-top: 82px; margin: 0 0 58px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: start;
+      margin-bottom: 22px;
+    }
+    .section-no {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      color: #fff;
+      background: var(--navy);
+      border-radius: 17px;
+      font-weight: 950;
+      box-shadow: 0 10px 25px rgba(23,42,70,.2);
+    }
+    h2 { margin: 0; font-size: clamp(25px, 4vw, 38px); line-height: 1.25; letter-spacing: -.02em; }
+    .lead { margin: 5px 0 0; color: var(--muted); }
+    h3 { margin: 0 0 11px; font-size: 20px; line-height: 1.45; }
+    h4 { margin: 20px 0 8px; font-size: 16px; }
+    p { margin: 8px 0 13px; }
+    ul, ol { margin: 8px 0 14px; padding-left: 1.35em; }
+    li + li { margin-top: 5px; }
+
+    .grid { display: grid; gap: 18px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .card.accent { border-top: 5px solid var(--cyan); }
+    .card.orange { border-top: 5px solid var(--orange); }
+    .card.pink { border-top: 5px solid var(--pink); }
+    .card.navy { border-top: 5px solid var(--navy); }
+    .kicker { color: var(--cyan); font-size: 12px; font-weight: 950; letter-spacing: .12em; }
+    .mini { color: var(--muted); font-size: 13px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #075e58;
+      background: var(--cyan-soft);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .tag.orange { color: #94431e; background: var(--orange-soft); }
+    .tag.pink { color: #8a2945; background: var(--pink-soft); }
+    .tag.red { color: #9f2630; background: var(--red-soft); }
+
+    .callout {
+      margin: 18px 0;
+      padding: 18px 20px;
+      border-left: 5px solid var(--cyan);
+      border-radius: 0 14px 14px 0;
+      background: var(--cyan-soft);
+    }
+    .callout.warning { border-color: var(--orange); background: var(--orange-soft); }
+    .callout.danger { border-color: var(--red); background: var(--red-soft); }
+    .callout.success { border-color: var(--green); background: var(--green-soft); }
+    .callout strong { display: block; margin-bottom: 4px; }
+
+    .steps { position: relative; margin-top: 22px; }
+    .steps::before { content: ""; position: absolute; left: 29px; top: 8px; bottom: 8px; width: 2px; background: #dfe6e7; }
+    .step-row { position: relative; display: grid; grid-template-columns: 58px 100px 1fr; gap: 14px; align-items: start; padding-bottom: 20px; }
+    .step-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; border: 5px solid var(--paper); border-radius: 50%; color: #fff; background: var(--cyan); font-size: 12px; font-weight: 950; }
+    .step-time { padding-top: 15px; color: var(--orange); font-weight: 950; }
+    .step-body { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+    .step-body h3 { margin-bottom: 3px; }
+    .step-body p { color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--shadow); }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: #fff; background: var(--navy); font-size: 13px; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child { font-weight: 900; }
+
+    .copybox {
+      position: relative;
+      margin: 14px 0 20px;
+      padding: 18px;
+      border: 1px solid #cad6da;
+      border-radius: 16px;
+      background: #f9fcfc;
+      box-shadow: 0 10px 25px rgba(23, 42, 70, .05);
+    }
+    .copybox-head {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .copybox-title { font-weight: 950; }
+    .copy-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 7px 11px;
+      color: #fff;
+      background: var(--cyan);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    textarea.copy-text,
+    textarea.memo {
+      width: 100%;
+      min-height: 160px;
+      padding: 14px;
+      border: 1px solid #d8e3e5;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      resize: vertical;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    textarea.memo { min-height: 110px; background: #fffefb; }
+    .copy-note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+    .worksheet {
+      display: grid;
+      gap: 13px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .field label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--muted); font-weight: 900; }
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 11px 12px;
+      background: #fffefb;
+      color: var(--ink);
+    }
+    .field textarea { min-height: 86px; resize: vertical; }
+
+    .checklist { display: grid; gap: 9px; margin-top: 12px; }
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #fff;
+    }
+    .check input { width: 18px; height: 18px; margin-top: 4px; accent-color: var(--cyan); }
+    .check:has(input:checked) { background: var(--green-soft); color: #517068; }
+    .progress { height: 9px; margin: 14px 0 4px; overflow: hidden; border-radius: 999px; background: #e8ecec; }
+    .progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, var(--cyan), #3bc98c); transition: width .25s ease; }
+    .progress-label { color: var(--muted); font-size: 12px; text-align: right; }
+
+    .prompt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .size-card {
+      display: grid;
+      gap: 8px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .size-card strong { font-size: 18px; }
+    .source-list { display: grid; gap: 10px; }
+    .source-list a { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 11px; background: #fff; text-decoration: none; }
+    .source-list small { display: block; color: var(--muted); }
+    .sticky-goal {
+      position: sticky;
+      top: 78px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    footer { padding: 28px 0; color: #c6d5db; background: var(--navy); text-align: center; font-size: 12px; }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .prompt-grid { grid-template-columns: 1fr; }
+      .sticky-goal { position: static; }
+    }
+    @media (max-width: 620px) {
+      .hero { padding: 48px 0; }
+      .section-head { grid-template-columns: 48px 1fr; }
+      .section-no { width: 44px; height: 44px; border-radius: 13px; font-size: 14px; }
+      .step-row { grid-template-columns: 48px 1fr; }
+      .step-dot { width: 46px; height: 46px; border-width: 4px; }
+      .steps::before { left: 23px; }
+      .step-time { grid-column: 2; padding: 0; margin-top: -20px; }
+      .step-body { grid-column: 2; }
+      .print-btn { display: none; }
+    }
+
+    @media print {
+      body { background: #fff; font-size: 10.5pt; }
+      .toolbar, .copy-btn, .print-btn { display: none !important; }
+      .hero { padding: 28px 0; background: var(--navy) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      main { padding-top: 22px; }
+      section { margin-bottom: 30px; break-inside: auto; }
+      .card, .copybox, .worksheet, .table-wrap { box-shadow: none; break-inside: avoid; }
+      textarea.copy-text, textarea.memo { border: 1px solid #bbb; min-height: auto; }
+      a { color: #000; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Student LP / Workbook</div>
+        <h1>AI×Canva<br>画像編集マネタイズ同行</h1>
+        <p class="hero-copy">このページは、講座当日に上から順番に進めるための受講生用LPです。ジャンル決定、3作品の方向性、Canva制作、クライアント対応、ココナラ・ランサーズ出品まで、必要な文章はコピーボックスから使えます。</p>
+        <div class="badges">
+          <span class="badge">3時間集中</span>
+          <span class="badge">出品ページまで作成</span>
+          <span class="badge">コピペテンプレ付き</span>
+          <span class="badge">Canva初心者OK</span>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2>今日の最終ゴール</h2>
+        <ul>
+          <li>出品する画像編集ジャンルを1つ決める</li>
+          <li>ポートフォリオ用の3作品を設計する</li>
+          <li>Canvaで最低1作品を完成させる</li>
+          <li>ココナラ・ランサーズの出品文を作る</li>
+          <li>公開または下書き保存まで進める</li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="wrap toolbar-inner">
+      <nav class="nav" aria-label="ページ内ナビゲーション">
+        <a href="ai_image_editing_student_home.html">講座ホーム</a>
+        <a href="#start">使い方</a>
+        <a href="#timeline">進行</a>
+        <a href="#genre">ジャンル決定</a>
+        <a href="#works">3作品設計</a>
+        <a href="#design">デザイン基礎</a>
+        <a href="#prompts">AIプロンプト</a>
+        <a href="#canva">Canva制作</a>
+        <a href="#service">商品設計</a>
+        <a href="#client">顧客対応</a>
+        <a href="#listing">出品文</a>
+        <a href="#finish">完走チェック</a>
+      </nav>
+      <button class="print-btn" type="button" onclick="window.print()">印刷 / PDF</button>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="start">
+      <div class="section-head">
+        <div class="section-no">01</div>
+        <div><h2>このLPの使い方</h2><p class="lead">読むだけで終わらせず、空欄を埋めて、コピーして、実際の出品画面に貼り付けます。</p></div>
+      </div>
+      <div class="grid grid-3">
+        <article class="card accent">
+          <div class="kicker">STEP A</div>
+          <h3>決める</h3>
+          <p>どの画像ジャンルで売るか、誰に何を届けるかを決めます。ここが決まるとデザインも出品文も迷いにくくなります。</p>
+        </article>
+        <article class="card orange">
+          <div class="kicker">STEP B</div>
+          <h3>作る</h3>
+          <p>Canvaで3作品のうち最低1作品を完成させます。残り2作品は方向性とラフまで作れればOKです。</p>
+        </article>
+        <article class="card pink">
+          <div class="kicker">STEP C</div>
+          <h3>出す</h3>
+          <p>テンプレートを自分用に編集し、ココナラ・ランサーズへ貼り付けます。公開できない場合は下書き保存で完走です。</p>
+        </article>
+      </div>
+      <div class="callout warning">
+        <strong>大事な前提</strong>
+        この講座で出品するのは「AIイラスト生成代行」ではなく、Canvaを使った画像編集・バナー制作・サムネイル制作です。AIは構成案、文章案、チェックの補助として使います。
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-head">
+        <div class="section-no">02</div>
+        <div><h2>当日の進行</h2><p class="lead">3時間で「売るジャンル」「3作品」「出品文」まで進めます。</p></div>
+      </div>
+      <div class="steps">
+        <div class="step-row"><div class="step-dot">0:00</div><div class="step-time">10分</div><div class="step-body"><h3>オープニング</h3><p>今日のゴールを確認し、画像編集がどのように収益化につながるかを把握します。</p></div></div>
+        <div class="step-row"><div class="step-dot">0:10</div><div class="step-time">10分</div><div class="step-body"><h3>ジャンル決定</h3><p>SNS画像、広告バナー、YouTubeサムネイル、セミナー告知画像などから1つ選びます。</p></div></div>
+        <div class="step-row"><div class="step-dot">0:20</div><div class="step-time">20分</div><div class="step-body"><h3>3作品の方向性を設計</h3><p>出品ページに載せる見本画像3パターンを決めます。全部を完成させる前に、まず「何を見せるか」を作ります。</p></div></div>
+        <div class="step-row"><div class="step-dot">0:40</div><div class="step-time">15分</div><div class="step-body"><h3>デザイン基礎</h3><p>目的、優先順位、余白、整列、配色、フォントを確認し、素人っぽく見える原因を先に潰します。</p></div></div>
+        <div class="step-row"><div class="step-dot">0:55</div><div class="step-time">35分</div><div class="step-body"><h3>Canva制作</h3><p>基本パターンを1作品完成させ、余裕があれば2作品目・3作品目を複製して展開します。</p></div></div>
+        <div class="step-row"><div class="step-dot">1:30</div><div class="step-time">20分</div><div class="step-body"><h3>商品設計</h3><p>価格、納期、修正回数、納品形式、オプション、対応しないことを決めます。</p></div></div>
+        <div class="step-row"><div class="step-dot">1:50</div><div class="step-time">20分</div><div class="step-body"><h3>クライアント対応</h3><p>ヒアリング、見積もり、納品、追加修正のテンプレートを準備します。</p></div></div>
+        <div class="step-row"><div class="step-dot">2:10</div><div class="step-time">45分</div><div class="step-body"><h3>出品ページ作成</h3><p>ココナラ・ランサーズのタイトル、説明文、購入時のお願い、FAQを作って貼り付けます。</p></div></div>
+        <div class="step-row"><div class="step-dot">2:55</div><div class="step-time">5分</div><div class="step-body"><h3>完走チェック</h3><p>公開前のNG表現、画像サイズ、価格、権利、納期を確認します。</p></div></div>
+      </div>
+    </section>
+
+    <section id="genre">
+      <div class="section-head">
+        <div class="section-no">03</div>
+        <div><h2>ジャンル決定ワーク</h2><p class="lead">「何でも作ります」ではなく、まずは売る画像ジャンルを1つに絞ります。</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>ジャンル</th><th>向いている顧客</th><th>最初の商品例</th><th>おすすめ度</th></tr></thead>
+              <tbody>
+                <tr><td>SNS投稿画像</td><td>個人事業主、講師、サロン</td><td>Instagram投稿5枚セット</td><td>高</td></tr>
+                <tr><td>セミナー告知サムネ</td><td>スクール、講師、コミュニティ運営者</td><td>募集画像3枚セット</td><td>高</td></tr>
+                <tr><td>YouTubeサムネイル</td><td>個人YouTuber、講師、企業チャンネル</td><td>サムネイル3枚セット</td><td>中</td></tr>
+                <tr><td>広告バナー</td><td>店舗、オンライン講座、EC</td><td>広告バナー2サイズ</td><td>中</td></tr>
+                <tr><td>LINEリッチメニュー</td><td>店舗、コーチ、スクール</td><td>リッチメニュー1点</td><td>中</td></tr>
+                <tr><td>商品紹介画像</td><td>EC、ハンドメイド販売者</td><td>商品画像5枚セット</td><td>中</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>選ぶ基準</strong>
+            自分が作りたいものではなく、「誰が、何に困っていて、いくらなら頼みやすいか」で選びます。
+          </div>
+        </div>
+        <aside class="sticky-goal">
+          <h3>今日の仮決定</h3>
+          <div class="field"><label>出品ジャンル</label><input class="saveable" data-save-key="genre-name" placeholder="例：セミナー告知サムネイル制作"></div>
+          <div class="field"><label>対象者</label><input class="saveable" data-save-key="genre-target" placeholder="例：オンライン講座を販売している講師"></div>
+          <div class="field"><label>解決する悩み</label><textarea class="saveable" data-save-key="genre-problem" placeholder="例：募集画像を作る時間がなく、毎回デザインに統一感が出ない"></textarea></div>
+        </aside>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピペ：ジャンル決定の文章</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">私が出品するジャンルは「[ジャンル名]」です。
+対象者は「[誰向け]」です。
+この人は「[悩み]」に困っています。
+私はCanvaを使って「[納品物]」を作り、[時間短縮／見やすさ／統一感／クリックされやすさ]を提供します。</textarea>
+        <div class="copy-note">角括弧の中を自分の内容に変えて使ってください。</div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="section-head">
+        <div class="section-no">04</div>
+        <div><h2>3作品の方向性を決める</h2><p class="lead">3作品は「自分はこういう画像を作れます」と見せるためのサンプルです。</p></div>
+      </div>
+      <div class="callout success">
+        <strong>3作品の意味</strong>
+        3作品を全部ゼロから作るという意味ではありません。1つのジャンルの中で、用途・雰囲気・訴求を変えた「見本画像3パターン」を設計することです。
+      </div>
+      <div class="grid grid-3">
+        <article class="card accent">
+          <span class="tag">作品1</span>
+          <h3>基本パターン</h3>
+          <p>一番注文されそうな、王道の見本です。迷ったらこれを最初に完成させます。</p>
+          <textarea class="memo saveable" data-save-key="work1" placeholder="例：初心者向けAI講座の告知サムネ。やさしいピンク系、講師アイコン入り、特典を小さく表示"></textarea>
+        </article>
+        <article class="card orange">
+          <span class="tag orange">作品2</span>
+          <h3>別ターゲット</h3>
+          <p>同じジャンルでも、対象者を変えた見本です。幅を見せたい時に使います。</p>
+          <textarea class="memo saveable" data-save-key="work2" placeholder="例：ビジネス向けセミナー告知。青と白、信頼感、数字・実績を強調"></textarea>
+        </article>
+        <article class="card pink">
+          <span class="tag pink">作品3</span>
+          <h3>別訴求</h3>
+          <p>価格、締切、特典、キャンペーンなど、目立たせる要素を変えた見本です。</p>
+          <textarea class="memo saveable" data-save-key="work3" placeholder="例：LINE登録キャンペーン告知。特典・締切・無料を目立たせる"></textarea>
+        </article>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">AIプロンプト：3作品の方向性を作る</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">あなたは画像編集サービスの商品設計者です。
+次の条件で、出品ページに載せるポートフォリオ用サンプル画像を3パターン設計してください。
+
+出品ジャンル：[ジャンル]
+対象者：[対象者]
+解決したい悩み：[悩み]
+納品物：[例：SNS画像5枚／サムネイル3枚]
+
+出力形式：
+1. 作品タイトル
+2. 想定シーン
+3. 入れる文字
+4. デザインの雰囲気
+5. 配色
+6. Canvaで作る時の構成
+7. その作品で伝わる強み</textarea>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="section-head">
+        <div class="section-no">05</div>
+        <div><h2>デザイン基礎知識</h2><p class="lead">Canvaを触る前に、画像が「見やすい」「伝わる」「仕事として出せる」状態になる基本ルールを押さえます。</p></div>
+      </div>
+
+      <div class="callout success">
+        <strong>デザインの目的</strong>
+        きれいに飾ることではなく、見る人に「誰向けか」「何の案内か」「次に何をすればいいか」を一瞬で伝えることです。
+      </div>
+
+      <div class="callout">
+        <strong>まず押さえる4大原則</strong>
+        デザインの基本は「近接・整列・反復・対比」です。OHACO18の記事は考え方を深めるための参考リンクとして載せています。この講座では、画像編集の仕事で使えるように「情報をまとめる」「位置をそろえる」「ルールを繰り返す」「大事な情報を目立たせる」と言い換えて学びます。
+        <p><a href="https://ohaco18.jp/5978" target="_blank" rel="noopener">参考：OHACO18「デザインの基本の4大原則」</a></p>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px">
+        <article class="card accent">
+          <span class="tag">近接</span>
+          <h3>関係ある情報を近づける</h3>
+          <p>タイトルと説明、日時と参加費、特典とCTAなど、同じ意味の情報を近くにまとめます。逆に、関係が薄い情報は余白・線・背景色で分けます。</p>
+          <p class="mini">画像制作では「どこからどこまでが1セットか」を一瞬で分かるようにします。</p>
+        </article>
+        <article class="card orange">
+          <span class="tag orange">整列</span>
+          <h3>見えない線にそろえる</h3>
+          <p>文字、写真、帯、ボタン風パーツの端をそろえます。少しのズレでも素人っぽく見えるため、Canvaのガイド・整列・均等配置を使います。</p>
+          <p class="mini">迷ったら、左端・中央・上下の基準線を1つ決めます。</p>
+        </article>
+        <article class="card pink">
+          <span class="tag pink">反復</span>
+          <h3>同じルールを繰り返す</h3>
+          <p>色、フォント、角丸、帯、アイコン、余白のルールを繰り返すと、統一感が出ます。3作品ポートフォリオでも同じ見出し位置や余白ルールを使うと整って見えます。</p>
+          <p class="mini">シリーズ感は「信頼できそう」に直結します。</p>
+        </article>
+        <article class="card navy">
+          <span class="tag">対比</span>
+          <h3>大事な情報を強く見せる</h3>
+          <p>メインタイトルは大きく、補足情報は小さくします。背景と文字の色差、太字と細字、大きい文字と小さい文字の差をつけ、視線を誘導します。</p>
+          <p class="mini">全部を目立たせると、結局どこも読まれません。</p>
+        </article>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card accent">
+          <span class="tag">01</span>
+          <h3>優先順位</h3>
+          <p>一番伝えたい言葉を一番大きくします。タイトル、補足、価格、締切を全部同じ強さにしないこと。</p>
+        </article>
+        <article class="card orange">
+          <span class="tag orange">02</span>
+          <h3>余白</h3>
+          <p>文字や素材を端まで詰めると読みにくくなります。外周と要素同士に「呼吸できるスペース」を残します。</p>
+        </article>
+        <article class="card pink">
+          <span class="tag pink">03</span>
+          <h3>整列</h3>
+          <p>文字や画像の左端、中央、上下の位置をそろえます。少しのズレが「素人っぽさ」につながります。</p>
+        </article>
+        <article class="card accent">
+          <span class="tag">04</span>
+          <h3>近接</h3>
+          <p>関連する情報は近くに置きます。タイトルと説明、価格と特典などをバラバラにしないこと。</p>
+        </article>
+        <article class="card orange">
+          <span class="tag orange">05</span>
+          <h3>対比・コントラスト</h3>
+          <p>背景と文字の差を強くします。淡い背景に淡い文字、写真の上に細い文字は避けます。</p>
+        </article>
+        <article class="card pink">
+          <span class="tag pink">06</span>
+          <h3>反復</h3>
+          <p>色、フォント、角丸、帯、アイコンの使い方をそろえると、シリーズ感と信頼感が出ます。</p>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-top:18px">
+        <table>
+          <thead><tr><th>項目</th><th>初心者がやりがちな状態</th><th>直し方</th></tr></thead>
+          <tbody>
+            <tr><td>文字</td><td>全部大きい、全部太い、行間が詰まっている</td><td>見出し・補足・注釈の3段階に分ける</td></tr>
+            <tr><td>フォント</td><td>かわいいフォントを何種類も使う</td><td>原則2種類まで。見出し用と本文用に分ける</td></tr>
+            <tr><td>色</td><td>好きな色を足しすぎる</td><td>ベース、メイン、アクセントの3色前後にする</td></tr>
+            <tr><td>写真</td><td>人物や商品が小さく、文字と重なる</td><td>主役を大きくし、文字を置く場所を先に空ける</td></tr>
+            <tr><td>配置</td><td>なんとなく中央に置く</td><td>左揃え、中央揃えなど基準線を決めてそろえる</td></tr>
+            <tr><td>余白</td><td>文字や画像を端まで広げて、窮屈に見える</td><td>外側・要素間・グループ内の余白を分けて考える</td></tr>
+            <tr><td>訴求</td><td>情報が多く、結局何の画像か分からない</td><td>1枚につきメインメッセージは1つに絞る</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:18px">
+        <article class="card accent">
+          <h3>外側の余白</h3>
+          <p>画像の端から文字・人物・ロゴまでの余白です。端ギリギリに置くと、一覧表示やスマホ表示で窮屈に見えます。</p>
+          <p class="mini">目安：外周は少なくとも全体幅の5〜8%くらい空ける。</p>
+        </article>
+        <article class="card orange">
+          <h3>要素間の余白</h3>
+          <p>見出し、写真、価格、ボタン風パーツなど、別の情報同士の距離です。近すぎるとごちゃつき、遠すぎると関係が分かりにくくなります。</p>
+          <p class="mini">目安：別グループ同士はしっかり離す。</p>
+        </article>
+        <article class="card pink">
+          <h3>グループ内の余白</h3>
+          <p>見出しとサブコピー、価格と補足など、関連する情報の中の距離です。近づけることで「ひとまとまり」に見えます。</p>
+          <p class="mini">目安：関連するものは近く、関係が薄いものは遠く。</p>
+        </article>
+      </div>
+
+      <div class="card accent" style="margin-top:18px">
+        <h3>余白は「作る」だけでなく「そろえる」</h3>
+        <p>余白があるだけでは、まだ整って見えません。同じ役割の余白は、同じ幅にそろえることで一気にプロっぽく見えます。</p>
+        <div class="grid grid-3" style="margin-top:12px">
+          <div>
+            <span class="tag">外周</span>
+            <p>左と右、上と下の余白をそろえる。特に文字ブロックの左右差を見ます。</p>
+          </div>
+          <div>
+            <span class="tag orange">要素間</span>
+            <p>見出しとサブコピー、画像と文字、価格とボタン風パーツの間隔をそろえる。</p>
+          </div>
+          <div>
+            <span class="tag pink">シリーズ</span>
+            <p>3作品を並べた時、タイトル位置・余白・帯の高さをそろえる。</p>
+          </div>
+        </div>
+        <p class="mini">Canvaでは、複製して作る・ガイドを使う・位置メニューの「整列」「均等配置」を使うと余白をそろえやすくなります。</p>
+      </div>
+
+      <div class="callout">
+        <strong>Canvaでの余白チェック</strong>
+        画面を50%表示にして、端に詰まっている部分・文字同士がくっついている部分・関係ない情報が近すぎる部分を探します。次に、左右の外周、上下の外周、同じ種類の要素間の余白がそろっているかを見ます。
+      </div>
+
+      <div class="grid grid-2" style="margin-top:18px">
+        <article class="card navy">
+          <h3>配色の基本</h3>
+          <ul>
+            <li><strong>ベースカラー：</strong>背景や余白に使う色。白、薄いピンク、薄い水色など</li>
+            <li><strong>メインカラー：</strong>ブランド感を作る色。見出しや帯に使う</li>
+            <li><strong>アクセントカラー：</strong>価格、締切、特典など目立たせたい部分だけに使う</li>
+          </ul>
+          <p class="mini">迷ったら、ベース70%、メイン25%、アクセント5%くらいで考えます。</p>
+        </article>
+        <article class="card accent">
+          <h3>フォントの基本</h3>
+          <ul>
+            <li>見出しは太く、短く、読みやすく</li>
+            <li>本文・補足は細すぎないフォントにする</li>
+            <li>装飾フォントは使っても1箇所だけ</li>
+            <li>日本語は細い文字より、少し太めの方がスマホで読まれやすい</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピペ：デザイン基礎チェックリスト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">デザイン基礎チェック
+□ 誰向けの画像か一瞬で分かる
+□ 一番大事な言葉が一番大きい
+□ 1枚のメインメッセージは1つに絞れている
+□ 文字と背景のコントラストが十分にある
+□ 文字、写真、帯の端がそろっている
+□ 外周に余白がある
+□ 左右・上下の外周余白がそろっている
+□ 見出し、写真、価格など別グループ同士に余白がある
+□ 同じ種類の要素間の余白がそろっている
+□ 関連する情報は近くにまとまっている
+□ 色は3色前後に収まっている
+□ フォントは原則2種類以内
+□ 50%表示やスマホ表示でも読める</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">AIプロンプト：デザインレビュー</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">あなたは画像デザインの添削者です。
+次の観点で、私のCanva画像をレビューしてください。
+
+目的：[申込み／クリック／LINE登録／認知など]
+対象者：[誰向けか]
+画像内の主な文字：[見出し・補足・価格・締切など]
+媒体：[Instagram / YouTube / 広告 / 告知画像など]
+
+レビュー観点：
+1. 一番伝えたいことが1秒で分かるか
+2. 文字の優先順位は明確か
+3. 外側の余白、要素間の余白、グループ内の余白に問題はないか
+4. 同じ役割の余白がそろっているか
+5. 配色とコントラストは読みやすいか
+6. フォントの使い方は自然か
+7. スマホ表示で読みにくい部分はないか
+8. 改善するなら、具体的にどこをどう直すか
+
+出力は「良い点」「改善点」「修正指示」の3つに分けてください。</textarea>
+      </div>
+    </section>
+
+    <section id="prompts">
+      <div class="section-head">
+        <div class="section-no">06</div>
+        <div><h2>AIプロンプト集</h2><p class="lead">ChatGPT等に貼り付けて、たたき台を作るためのプロンプトです。</p></div>
+      </div>
+      <div class="prompt-grid">
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">市場・競合を見る</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">ココナラ／ランサーズで「[ジャンル名]」を出品する前に、競合を見る観点を整理してください。
+表形式で、次の列を作ってください。
+
+列：
+検索キーワード / 競合のタイトル構造 / 1枚目画像の訴求 / 価格帯 / 納期 / 修正回数 / オプション / 差別化できそうな点
+
+私の想定ジャンル：[ジャンル]
+対象者：[対象者]
+納品物：[納品物]</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">画像内コピーを作る</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">あなたは広告クリエイティブの編集者です。
+次の条件で、画像内に入れる見出し案を10個作ってください。
+
+対象者：[誰向けか]
+媒体：[Instagram / YouTube / 広告バナー / 告知画像等]
+目的：[クリック / 申込み / 認知 / LINE登録等]
+伝えたい内容：[商品・サービスの要点]
+制約：18文字以内、誇大表現なし、専門用語を減らす
+
+出力：見出し / 狙い / 合う構図</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">Canva構成を作る</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">Canvaで作る画像の構成案を作ってください。
+
+画像サイズ：[例：1200×900 / 1220×686]
+媒体：[媒体名]
+対象者：[対象者]
+入れる文字：[見出し／サブコピー／価格／締切など]
+使いたい雰囲気：[かわいい／信頼感／高級感／初心者向け等]
+使いたい色：[色]
+
+出力：
+1. レイアウト案
+2. 文字の優先順位
+3. 配色
+4. 余白の取り方
+5. Canvaで検索する素材キーワード
+6. 注意点</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">出品文のたたき台</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">あなたはクラウドソーシング出品ページの編集者です。
+以下のサービス内容から、購入者に伝わりやすい出品文を作ってください。
+
+出品ジャンル：[ジャンル]
+対象者：[対象者]
+納品物：[枚数・サイズ・形式]
+価格：[価格]
+納期：[納期]
+修正回数：[回数]
+強み：[自分の強み]
+対応しないこと：[NG]
+
+出力：
+1. タイトル案5つ（「〜ます」形式）
+2. サービス説明
+3. 購入前に確認したいこと
+4. FAQ5つ
+5. 注意事項</textarea>
+        </div>
+      </div>
+      <div class="callout danger">
+        <strong>AIに入れないもの</strong>
+        クライアントの未公開情報、個人情報、ログイン情報、社外秘の画像・資料、契約上入力できない素材はAIへ入力しません。
+      </div>
+    </section>
+
+    <section id="canva">
+      <div class="section-head">
+        <div class="section-no">07</div>
+        <div><h2>Canva制作ガイド</h2><p class="lead">まずは1作品を完成。残りは複製して展開します。</p></div>
+      </div>
+      <div class="grid grid-3">
+        <div class="size-card"><span class="tag">講座告知</span><strong>1200×900px</strong><span class="mini">4:3。今回の告知サムネにも使いやすい比率。</span></div>
+        <div class="size-card"><span class="tag orange">ランサーズ</span><strong>1220×686px</strong><span class="mini">公式推奨。16:9。JPG/PNG/GIF、100MB以下。</span></div>
+        <div class="size-card"><span class="tag pink">ココナラ</span><strong>1220px幅目安</strong><span class="mini">デザイン制作カテゴリは最大1220×1240px表示。6:5なら1220×1016px目安。</span></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:18px">
+        <article class="card accent">
+          <h3>制作の順番</h3>
+          <ol>
+            <li>サイズを決める</li>
+            <li>見出しを1つに絞る</li>
+            <li>主役画像・背景・文字を配置する</li>
+            <li>余白と整列をそろえる</li>
+            <li>スマホ縮小で読めるか確認する</li>
+            <li>PNGまたはJPGで書き出す</li>
+            <li>ファイル名を整理する</li>
+          </ol>
+        </article>
+        <article class="card orange">
+          <h3>失敗しやすいポイント</h3>
+          <ul>
+            <li>文字を入れすぎて、何が大事か分からない</li>
+            <li>色数が多くて安っぽく見える</li>
+            <li>素材と文字が重なって読みにくい</li>
+            <li>端に寄せすぎて、一覧表示で切れる</li>
+            <li>サイズを後から変えて、画質や余白が崩れる</li>
+          </ul>
+        </article>
+      </div>
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">制作チェックリスト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">Canva書き出し前チェック
+□ 1秒で何の画像か分かる
+□ 一番大事な文字が一番大きい
+□ 文字はスマホ縮小でも読める
+□ 色数は3色前後に収まっている
+□ 余白があり、端に詰まりすぎていない
+□ 画像・ロゴ・素材の利用許諾を確認した
+□ 誤字脱字がない
+□ PNGまたはJPGで書き出した
+□ ファイル名が分かりやすい</textarea>
+      </div>
+    </section>
+
+    <section id="service">
+      <div class="section-head">
+        <div class="section-no">08</div>
+        <div><h2>商品設計シート</h2><p class="lead">価格、納期、修正回数を先に決めると、受注後のトラブルが減ります。</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="worksheet">
+          <h3>自分の商品を決める</h3>
+          <div class="field"><label>サービス名</label><input class="saveable" data-save-key="service-name" placeholder="例：Canvaで講座告知サムネイルを制作します"></div>
+          <div class="field"><label>納品物</label><input class="saveable" data-save-key="deliverable" placeholder="例：告知画像3枚、PNG/JPG"></div>
+          <div class="field"><label>価格</label><input class="saveable" data-save-key="price" placeholder="例：10,000円〜"></div>
+          <div class="field"><label>納期</label><input class="saveable" data-save-key="deadline" placeholder="例：5営業日"></div>
+          <div class="field"><label>修正回数</label><input class="saveable" data-save-key="revision" placeholder="例：2回まで"></div>
+          <div class="field"><label>対応しないこと</label><textarea class="saveable" data-save-key="not-do" placeholder="例：ロゴ制作、文章の全面作成、AIイラスト生成代行、外部連絡"></textarea></div>
+        </div>
+        <div class="card navy">
+          <h3>価格プラン例</h3>
+          <ul>
+            <li><strong>ベーシック：</strong>10,000円／画像2枚／1サイズ／修正2回</li>
+            <li><strong>スタンダード：</strong>20,000円／画像5枚／2サイズ／修正3回</li>
+            <li><strong>プレミアム：</strong>35,000円／画像10枚／構成提案込み／修正3回</li>
+          </ul>
+          <h4>オプション例</h4>
+          <ul>
+            <li>追加1枚</li>
+            <li>別サイズ展開</li>
+            <li>特急対応</li>
+            <li>文章整理</li>
+            <li>Canva編集リンク納品</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピペ：商品設計まとめ</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">【サービス設計】
+サービス名：[サービス名]
+対象者：[対象者]
+納品物：[枚数・サイズ・形式]
+価格：[価格]
+納期：[納期]
+修正：[回数]回まで
+オプション：[追加枚数／別サイズ／特急対応など]
+対応しないこと：[NG]
+制作開始条件：購入・仮払い確認後
+実績掲載：[可／不可／要相談]</textarea>
+      </div>
+    </section>
+
+    <section id="client">
+      <div class="section-head">
+        <div class="section-no">09</div>
+        <div><h2>クライアント対応テンプレート</h2><p class="lead">最初の返信から納品まで、文章を用意しておくと落ち着いて対応できます。</p></div>
+      </div>
+      <div class="grid grid-2">
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">問い合わせ返信</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">お問い合わせありがとうございます。
+制作前に、以下をお知らせください。
+
+1. 使用媒体・掲載場所
+2. 希望サイズ・枚数
+3. 画像の目的と想定するお客様
+4. 入れたい文章、ロゴ、写真
+5. 希望テイストと参考画像
+6. 希望納期
+7. 納品形式（PNG/JPG/Canva編集リンク等）
+8. 制作物の実績掲載可否
+
+内容を確認し、制作可否とお見積りをお送りします。</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">見積もり返信</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">ご共有ありがとうございます。
+以下の内容でお見積りします。
+
+・制作物：[媒体・用途]
+・数量／サイズ：[内容]
+・料金：[金額]円
+・初稿：[日付]
+・納品：[日付]
+・修正：[回数]回まで
+・納品形式：[PNG/JPG等]
+・ご用意いただくもの：[写真・ロゴ・文章等]
+
+内容をご確認いただき、問題なければ購入・仮払い後に制作を開始します。</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">初稿提出</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">お待たせしました。
+初稿をお送りします。
+
+ご確認いただきたい点：
+・文字内容に誤りがないか
+・色や雰囲気がイメージに合っているか
+・掲載媒体で使用するサイズに問題がないか
+
+修正がある場合は、箇条書きでお送りください。
+例）1枚目の見出しを「〇〇」に変更、背景を少し明るく、など</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">正式納品</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">お待たせしました。
+最終データを納品します。
+
+・納品物：[内容]
+・ファイル形式：[PNG/JPG等]
+・ファイル数：[数]
+
+文字、画像、サイズをご確認ください。
+問題がなければ納品承諾をお願いします。
+このたびはご依頼いただき、ありがとうございました。</textarea>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">追加修正・範囲外対応</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">修正内容を確認しました。
+今回のご要望は、当初の制作範囲に含まれる[軽微な修正／追加作業]に該当します。
+
+[軽微な修正の場合]
+予定どおり対応し、[日付]までに再提出します。
+
+[追加作業の場合]
+新しい構成案・素材差し替えを伴うため、追加料金[金額]円・納期[日数]日で対応可能です。
+
+ご希望の進め方をお知らせください。</textarea>
+      </div>
+    </section>
+
+    <section id="listing">
+      <div class="section-head">
+        <div class="section-no">10</div>
+        <div><h2>出品文テンプレート</h2><p class="lead">各サービスのルールに合わせて、表現を少し変えて貼り付けます。</p></div>
+      </div>
+      <div class="callout warning">
+        <strong>公式ルールの要点</strong>
+        ココナラはタイトルを提供内容が分かる「〜ます」形式、キャッチコピー30字以内。ランサーズは「〜します」「〜を作ります」などますで終わるタイトルで、新規出品は25文字以上が推奨・案内されています。画像はランサーズが1220×686px推奨です。
+      </div>
+      <div class="grid grid-2">
+        <article class="card accent">
+          <h3 id="coconala-listing">ココナラ向け</h3>
+          <p><span class="tag">タイトル例</span></p>
+          <div class="copybox">
+            <div class="copybox-head"><div class="copybox-title">タイトル</div><button class="copy-btn" type="button">コピー</button></div>
+            <textarea class="copy-text">Canvaで伝わるSNS・告知画像を丁寧に制作します</textarea>
+          </div>
+          <div class="copybox">
+            <div class="copybox-head"><div class="copybox-title">キャッチコピー（30字以内）</div><button class="copy-btn" type="button">コピー</button></div>
+            <textarea class="copy-text">見やすく伝わる画像へ整えます</textarea>
+          </div>
+        </article>
+        <article class="card orange">
+          <h3 id="lancers-listing">ランサーズ向け</h3>
+          <p><span class="tag orange">25文字以上のタイトル例</span></p>
+          <div class="copybox">
+            <div class="copybox-head"><div class="copybox-title">タイトル</div><button class="copy-btn" type="button">コピー</button></div>
+            <textarea class="copy-text">CanvaでSNS投稿・広告バナー・告知サムネイル画像を制作します</textarea>
+          </div>
+          <p class="mini">冒頭に「Canva」「SNS投稿」「広告バナー」など検索される語を入れます。</p>
+        </article>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">サービス説明文（共通）</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">【こんな方におすすめ】
+・SNS投稿や告知画像を作る時間がない
+・文字が読みにくく、画像の統一感が出ない
+・講座、商品、サービスの魅力を分かりやすく伝えたい
+
+【サービス内容】
+Canvaを使用し、目的と掲載先に合わせた画像を制作します。
+AIは文章整理・構成案・制作補助に利用する場合がありますが、最終的なレイアウト、文字、権利、品質は人が確認します。
+
+【基本内容】
+・制作数：[枚数]
+・サイズ：[サイズ]
+・初稿：[日数]営業日以内
+・納品：[日数]営業日以内
+・修正：[回数]回まで
+・形式：PNGまたはJPG
+
+【制作の流れ】
+1. ご購入前の相談
+2. 目的・サイズ・素材の確認
+3. 購入・仮払い確認
+4. 初稿提出
+5. 修正
+6. 正式納品
+
+【ご用意いただくもの】
+掲載する文章、写真、ロゴ、ブランドカラー、参考画像をご共有ください。
+第三者の権利を侵害しない、利用許諾済みの素材をご用意ください。
+
+【注意事項】
+・制作開始は購入・仮払い確認後です。
+・成果や売上を保証するサービスではありません。
+・外部連絡先の交換、外部決済は行いません。
+・制作物の実績掲載可否を事前に確認します。
+・Canva編集リンク納品は、使用素材とライセンスを確認の上、対応可否をお伝えします。</textarea>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">購入・注文時のお願い</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">ご購入後、次の内容をお送りください。
+
+1. 使用媒体・画像サイズ・枚数
+2. 目的とターゲット
+3. 掲載する文章
+4. 写真・ロゴ等の素材
+5. 希望する色・雰囲気
+6. 参考画像
+7. 希望納期
+8. 実績掲載の可否
+
+素材の利用許諾はご依頼者様側でご確認ください。
+必要情報がそろってから制作日数を数えます。</textarea>
+        </div>
+        <div class="copybox">
+          <div class="copybox-head"><div class="copybox-title">FAQ</div><button class="copy-btn" type="button">コピー</button></div>
+          <textarea class="copy-text">Q. 写真や文章がなくても依頼できますか？
+A. 文章整理や素材選定をオプションで対応できます。商品情報そのものはご提供ください。
+
+Q. 修正回数を超えた場合は？
+A. 内容を確認し、追加料金と納期をご案内します。
+
+Q. Canva編集リンクはもらえますか？
+A. 使用素材とライセンスを確認の上、対応可否をご案内します。
+
+Q. AIだけで自動作成しますか？
+A. AIは補助的に使う場合がありますが、構成・可読性・誤字・権利を人が確認して仕上げます。</textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="finish">
+      <div class="section-head">
+        <div class="section-no">11</div>
+        <div><h2>完走チェック</h2><p class="lead">チェック状態はこのブラウザ内に保存されます。</p></div>
+      </div>
+      <div class="card">
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-label" id="progressLabel">0 / 20 完了</div>
+        <div class="checklist" data-check-group="completion">
+          <label class="check"><input type="checkbox">出品ジャンルを1つ決めた</label>
+          <label class="check"><input type="checkbox">対象者と悩みを書いた</label>
+          <label class="check"><input type="checkbox">3作品の方向性を書いた</label>
+          <label class="check"><input type="checkbox">デザインの目的・優先順位・余白・整列を確認した</label>
+          <label class="check"><input type="checkbox">デザイン基礎チェックリストで見直した</label>
+          <label class="check"><input type="checkbox">Canvaで1作品を完成した</label>
+          <label class="check"><input type="checkbox">スマホ縮小で文字を確認した</label>
+          <label class="check"><input type="checkbox">画像サイズを確認した</label>
+          <label class="check"><input type="checkbox">納品物、価格、納期、修正回数を決めた</label>
+          <label class="check"><input type="checkbox">対応しないことを書いた</label>
+          <label class="check"><input type="checkbox">ヒアリング文を用意した</label>
+          <label class="check"><input type="checkbox">見積もり文を用意した</label>
+          <label class="check"><input type="checkbox">サービス説明文を作った</label>
+          <label class="check"><input type="checkbox">購入時のお願いを作った</label>
+          <label class="check"><input type="checkbox">FAQを作った</label>
+          <label class="check"><input type="checkbox">AIイラスト生成代行と誤解される表現を消した</label>
+          <label class="check"><input type="checkbox">外部連絡・外部決済への誘導がない</label>
+          <label class="check"><input type="checkbox">素材の利用許諾を確認した</label>
+          <label class="check"><input type="checkbox">ココナラまたはランサーズに下書き保存した</label>
+          <label class="check"><input type="checkbox">講座後48時間以内に公開・改善する予定を決めた</label>
+        </div>
+      </div>
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">講座後48時間アクション</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">講座後48時間でやること
+1. 出品ページを公開する
+2. プロフィールに「画像制作・Canva対応」を追記する
+3. 3作品のうち未完成のものを仕上げる
+4. 友人または講師に出品ページを見てもらう
+5. タイトル・1枚目画像・価格を1回改善する</textarea>
+      </div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <div class="section-no">12</div>
+        <div><h2>公式情報リンク</h2><p class="lead">ガイドライン確認日：2026年6月26日。出品前に必ず最新画面も確認してください。</p></div>
+      </div>
+      <div class="source-list">
+        <a href="https://ohaco18.jp/5978" target="_blank" rel="noopener"><strong>OHACO18：デザインの基本の4大原則</strong><small>考え方を深めるための参考リンク。本文は講座用に再構成</small></a>
+        <a href="https://coconala.com/pages/guide_sell" target="_blank" rel="noopener"><strong>ココナラ：サービスを出品したい</strong><small>出品ステップ、タイトルの「〜ます」形式、キャッチコピー30字以内</small></a>
+        <a href="https://coconala-support.zendesk.com/hc/ja/articles/218832587" target="_blank" rel="noopener"><strong>ココナラ：プロフィール・サービスページの画像がうまく表示されない</strong><small>サービス画像の形式・容量・カテゴリ別表示サイズ</small></a>
+        <a href="https://coconala-support.zendesk.com/hc/ja/articles/360001939953" target="_blank" rel="noopener"><strong>ココナラ：サービス画像や動画の登録・削除方法</strong><small>画像・動画の登録上限と追加方法</small></a>
+        <a href="https://coconala-support.zendesk.com/hc/ja/articles/9517249749017" target="_blank" rel="noopener"><strong>ココナラ：出品禁止サービス一覧</strong><small>AIイラスト作成、外部誘導、知的財産権、誇大表現等の注意</small></a>
+        <a href="https://www.lancers.jp/faq/S000/850" target="_blank" rel="noopener"><strong>ランサーズ：パッケージ出品方法</strong><small>タイトル、料金表、業務内容、注文時のお願い、画像登録、公開手順</small></a>
+        <a href="https://www.lancers.jp/faq/S000/917" target="_blank" rel="noopener"><strong>ランサーズ：パッケージタイトルの付け方</strong><small>具体的キーワード、25文字以上の考え方</small></a>
+        <a href="https://www.lancers.jp/faq/S000/885" target="_blank" rel="noopener"><strong>ランサーズ：画像サイズ</strong><small>1220×686px、16:9、100MB以下、JPG/PNG/GIF</small></a>
+        <a href="https://www.lancers.jp/faq/S000/883" target="_blank" rel="noopener"><strong>ランサーズ：最低出品価格</strong><small>パッケージの最低出品価格</small></a>
+        <a href="https://www.lancers.jp/faq/S000/889" target="_blank" rel="noopener"><strong>ランサーズ：出品禁止の商品</strong><small>禁止される商品・表現</small></a>
+        <a href="https://www.canva.com/policies/content-license-agreement/" target="_blank" rel="noopener"><strong>Canva：Content License Agreement</strong><small>Canva素材の利用・クライアント納品時の注意</small></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">AI×Canva画像編集マネタイズ同行｜受講生用LP兼ワークブック</div>
+  </footer>
+
+  <script>
+    const STORAGE_PREFIX = "ai-image-student-lp:";
+
+    document.querySelectorAll(".copy-btn").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const box = button.closest(".copybox");
+        const textarea = box.querySelector("textarea");
+        const text = textarea.value.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const old = button.textContent;
+          button.textContent = "コピー済み";
+          setTimeout(() => { button.textContent = old; }, 1400);
+        } catch (error) {
+          textarea.focus();
+          textarea.select();
+          const old = button.textContent;
+          try {
+            const copied = document.execCommand("copy");
+            button.textContent = copied ? "コピー済み" : "選択しました";
+          } catch (fallbackError) {
+            button.textContent = "選択しました";
+            window.prompt("文章をコピーしてください", text);
+          }
+          setTimeout(() => { button.textContent = old; }, 1400);
+        }
+      });
+    });
+
+    document.querySelectorAll(".saveable").forEach((item) => {
+      const key = STORAGE_PREFIX + item.dataset.saveKey;
+      const saved = localStorage.getItem(key);
+      if (saved !== null) item.value = saved;
+      item.addEventListener("input", () => {
+        localStorage.setItem(key, item.value);
+      });
+    });
+
+    const checks = [...document.querySelectorAll(".check input[type='checkbox']")];
+    checks.forEach((check, index) => {
+      const key = STORAGE_PREFIX + "check-" + index;
+      check.checked = localStorage.getItem(key) === "1";
+      check.addEventListener("change", () => {
+        localStorage.setItem(key, check.checked ? "1" : "0");
+        updateProgress();
+      });
+    });
+
+    function updateProgress() {
+      const completion = [...document.querySelectorAll("[data-check-group='completion'] input")];
+      const done = completion.filter((item) => item.checked).length;
+      const total = completion.length;
+      const percent = total ? (done / total) * 100 : 0;
+      document.getElementById("progressBar").style.width = percent + "%";
+      document.getElementById("progressLabel").textContent = done + " / " + total + " 完了";
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
