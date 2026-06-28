@@ -194,6 +194,122 @@
     .callout.success { border-color: var(--green); background: var(--green-soft); }
     .callout strong { display: block; margin-bottom: 4px; }
 
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .visual-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .visual-card h3 { margin: 8px 0 6px; font-size: 18px; }
+    .demo-canvas {
+      position: relative;
+      min-height: 178px;
+      overflow: hidden;
+      border: 1px solid #dbe6e8;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(0,167,165,.14), transparent 8rem),
+        linear-gradient(180deg, #fff, #f9fcfc);
+    }
+    .demo-group {
+      position: absolute;
+      padding: 9px 10px;
+      border: 1px solid #d7e4e6;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(23,42,70,.08);
+    }
+    .demo-title { display: block; height: 15px; margin-bottom: 7px; border-radius: 999px; background: var(--navy); }
+    .demo-line { display: block; height: 7px; margin-top: 6px; border-radius: 999px; background: #9fb2bd; }
+    .demo-line.short { width: 58%; }
+    .demo-button { display: block; width: 72%; height: 22px; margin-top: 10px; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), #49d49b); }
+    .demo-photo { position: absolute; border-radius: 14px; background: linear-gradient(135deg, #f7a7bb, #fff0f5); border: 1px solid #f2c6d1; }
+    .principle-proximity .main { left: 14px; top: 16px; width: 60%; }
+    .principle-proximity .sub { left: 14px; bottom: 16px; width: 52%; }
+    .principle-proximity .demo-photo { right: 16px; top: 30px; width: 58px; height: 104px; }
+    .principle-alignment .guide { position: absolute; left: 24px; top: 16px; bottom: 16px; width: 2px; border-left: 2px dashed var(--orange); }
+    .principle-alignment .demo-group { left: 38px; width: 68%; }
+    .principle-alignment .a { top: 18px; }
+    .principle-alignment .b { top: 72px; }
+    .principle-alignment .c { top: 126px; }
+    .repeat-row { display: flex; gap: 8px; padding: 16px; }
+    .repeat-item {
+      flex: 1;
+      min-height: 122px;
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid #d7e4e6;
+      background: #fff;
+      box-shadow: 0 8px 18px rgba(23,42,70,.06);
+    }
+    .repeat-thumb { height: 42px; border-radius: 10px; background: linear-gradient(135deg, var(--cyan), #9ff2ec); }
+    .repeat-item:nth-child(2) .repeat-thumb { background: linear-gradient(135deg, var(--orange), #ffd5bd); }
+    .repeat-item:nth-child(3) .repeat-thumb { background: linear-gradient(135deg, var(--pink), #ffe1eb); }
+    .repeat-item .demo-line { height: 6px; }
+    .principle-contrast .big-word { position: absolute; left: 14px; top: 18px; color: var(--navy); font-size: 38px; font-weight: 950; line-height: 1; }
+    .principle-contrast .small-copy { position: absolute; left: 18px; top: 72px; width: 54%; }
+    .principle-contrast .demo-photo { right: 15px; top: 21px; width: 66px; height: 82px; background: linear-gradient(135deg, #172a46, #00a7a5); }
+    .principle-contrast .demo-button { position: absolute; left: 18px; bottom: 20px; width: 70%; }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 18px 0;
+    }
+    .compare-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .compare-label {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 950;
+    }
+    .compare-label.bad { background: var(--red); }
+    .compare-label.good { background: var(--green); }
+    .margin-demo {
+      position: relative;
+      min-height: 230px;
+      overflow: hidden;
+      border: 1px solid #dbe6e8;
+      border-radius: 14px;
+      background: #f7fafb;
+    }
+    .mock-design {
+      position: absolute;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid #dfe8ea;
+      box-shadow: 0 10px 24px rgba(23,42,70,.08);
+    }
+    .margin-demo.tight .mock-design { inset: 6px; }
+    .margin-demo.good .mock-design { inset: 26px; }
+    .mock-title { position: absolute; left: 18px; right: 18px; top: 18px; height: 32px; border-radius: 999px; background: var(--navy); }
+    .mock-sub { position: absolute; left: 18px; width: 52%; top: 66px; height: 12px; border-radius: 999px; background: #9fb2bd; }
+    .mock-photo { position: absolute; right: 18px; top: 65px; width: 78px; height: 92px; border-radius: 12px; background: linear-gradient(135deg, #f7a7bb, #fff0f5); }
+    .mock-cta { position: absolute; left: 18px; right: 18px; bottom: 18px; height: 34px; border-radius: 999px; background: linear-gradient(90deg, var(--cyan), #3bc98c); }
+    .margin-note {
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed rgba(0,167,165,.45);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
     .steps { position: relative; margin-top: 22px; }
     .steps::before { content: ""; position: absolute; left: 29px; top: 8px; bottom: 8px; width: 2px; background: #dfe6e7; }
     .step-row { position: relative; display: grid; grid-template-columns: 58px 100px 1fr; gap: 14px; align-items: start; padding-bottom: 20px; }
@@ -316,7 +432,7 @@
 
     @media (max-width: 920px) {
       .hero-grid { grid-template-columns: 1fr; }
-      .grid-2, .grid-3, .prompt-grid { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .prompt-grid, .visual-grid, .comparison-grid { grid-template-columns: 1fr; }
       .sticky-goal { position: static; }
     }
     @media (max-width: 620px) {
@@ -548,6 +664,53 @@
         <p><a href="https://ohaco18.jp/5978" target="_blank" rel="noopener">参考：OHACO18「デザインの基本の4大原則」</a></p>
       </div>
 
+      <div class="visual-grid" aria-label="デザイン4大原則の図解">
+        <article class="visual-card">
+          <span class="tag">近接</span>
+          <h3>関係あるものを近くに</h3>
+          <div class="demo-canvas principle-proximity" aria-hidden="true">
+            <div class="demo-group main"><span class="demo-title"></span><span class="demo-line"></span><span class="demo-line short"></span></div>
+            <div class="demo-group sub"><span class="demo-line"></span><span class="demo-button"></span></div>
+            <div class="demo-photo"></div>
+          </div>
+          <p class="mini">タイトル、説明、CTAを意味ごとにまとめると、どこを読めばいいか迷いません。</p>
+        </article>
+        <article class="visual-card">
+          <span class="tag orange">整列</span>
+          <h3>見えない線にそろえる</h3>
+          <div class="demo-canvas principle-alignment" aria-hidden="true">
+            <div class="guide"></div>
+            <div class="demo-group a"><span class="demo-title"></span></div>
+            <div class="demo-group b"><span class="demo-line"></span></div>
+            <div class="demo-group c"><span class="demo-button"></span></div>
+          </div>
+          <p class="mini">左端、中央、上下の基準線を決めるだけで、急にプロっぽく見えます。</p>
+        </article>
+        <article class="visual-card">
+          <span class="tag pink">反復</span>
+          <h3>同じルールを繰り返す</h3>
+          <div class="demo-canvas" aria-hidden="true">
+            <div class="repeat-row">
+              <div class="repeat-item"><div class="repeat-thumb"></div><span class="demo-line"></span><span class="demo-line short"></span></div>
+              <div class="repeat-item"><div class="repeat-thumb"></div><span class="demo-line"></span><span class="demo-line short"></span></div>
+              <div class="repeat-item"><div class="repeat-thumb"></div><span class="demo-line"></span><span class="demo-line short"></span></div>
+            </div>
+          </div>
+          <p class="mini">色、角丸、帯、余白のルールを繰り返すと、シリーズ感と信頼感が出ます。</p>
+        </article>
+        <article class="visual-card">
+          <span class="tag">対比</span>
+          <h3>大事な言葉を一番強く</h3>
+          <div class="demo-canvas principle-contrast" aria-hidden="true">
+            <div class="big-word">売れる</div>
+            <div class="small-copy"><span class="demo-line"></span><span class="demo-line short"></span></div>
+            <div class="demo-photo"></div>
+            <span class="demo-button"></span>
+          </div>
+          <p class="mini">全部を目立たせず、主役と脇役の差をはっきり作ります。</p>
+        </article>
+      </div>
+
       <div class="grid grid-2" style="margin-top:18px">
         <article class="card accent">
           <span class="tag">近接</span>
@@ -621,6 +784,36 @@
             <tr><td>訴求</td><td>情報が多く、結局何の画像か分からない</td><td>1枚につきメインメッセージは1つに絞る</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="comparison-grid" aria-label="余白のNGとOKの図解">
+        <article class="compare-card">
+          <span class="compare-label bad">NG</span>
+          <h3>端まで詰めると窮屈</h3>
+          <div class="margin-demo tight" aria-hidden="true">
+            <div class="mock-design">
+              <div class="mock-title"></div>
+              <div class="mock-sub"></div>
+              <div class="mock-photo"></div>
+              <div class="mock-cta"></div>
+            </div>
+          </div>
+          <p class="mini">文字や写真が端に近すぎると、スマホ表示で読みにくく、安っぽく見えます。</p>
+        </article>
+        <article class="compare-card">
+          <span class="compare-label good">OK</span>
+          <h3>外側と要素間の余白をそろえる</h3>
+          <div class="margin-demo good" aria-hidden="true">
+            <div class="mock-design">
+              <div class="margin-note"></div>
+              <div class="mock-title"></div>
+              <div class="mock-sub"></div>
+              <div class="mock-photo"></div>
+              <div class="mock-cta"></div>
+            </div>
+          </div>
+          <p class="mini">外周、見出し、写真、CTAの余白をそろえると、同じ内容でも仕事品質に近づきます。</p>
+        </article>
       </div>
 
       <div class="grid grid-3" style="margin-top:18px">

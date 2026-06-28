@@ -224,7 +224,7 @@
 
     .reference-gallery {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
     .reference-card {
@@ -235,16 +235,52 @@
       box-shadow: var(--shadow);
     }
     .reference-card figure { margin: 0; }
-    .reference-card img {
+    .reference-image-frame {
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      border-bottom: 1px solid var(--line);
+      background:
+        linear-gradient(45deg, rgba(23,42,70,.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(23,42,70,.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(23,42,70,.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(23,42,70,.04) 75%),
+        #f8fbfb;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-size: 16px 16px;
+    }
+    .reference-image-frame.wide {
+      aspect-ratio: 16 / 9;
+    }
+    .reference-image-frame img {
       display: block;
       width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      background: #f6f8f9;
-    }
-    .reference-card.cover img {
+      height: 100%;
       object-fit: contain;
-      background: linear-gradient(135deg, #071a2f, #10243d);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(23, 42, 70, .12);
+    }
+    .reference-card.cover {
+      grid-column: 1 / -1;
+    }
+    .reference-card.cover figure {
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+      align-items: center;
+    }
+    .reference-card.cover .reference-image-frame {
+      min-height: 560px;
+      border-right: 1px solid var(--line);
+      border-bottom: 0;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(0,167,165,.2), transparent 18rem),
+        linear-gradient(135deg, #071a2f, #10243d);
+    }
+    .reference-card.cover .reference-image-frame img {
+      max-height: 520px;
+      width: auto;
+      max-width: 100%;
+      height: auto;
     }
     .reference-card figcaption {
       padding: 15px 17px 18px;
@@ -264,6 +300,10 @@
 
     @media (max-width: 860px) {
       .grid-2, .grid-3, .reference-gallery { grid-template-columns: 1fr; }
+      .reference-card.cover { grid-column: auto; }
+      .reference-card.cover figure { grid-template-columns: 1fr; }
+      .reference-card.cover .reference-image-frame { min-height: 420px; border-right: 0; border-bottom: 1px solid var(--line); }
+      .reference-card.cover .reference-image-frame img { max-height: 380px; }
       .toolbar-inner { align-items: stretch; flex-direction: column; padding: 10px 0; }
       .print-btn { align-self: flex-start; }
       .section-head { grid-template-columns: 1fr; }
@@ -374,9 +414,9 @@ CTA：[LINEで申し込む／今すぐ読む など]
       </div>
 
       <div class="reference-gallery">
-        <article class="reference-card cover">
+        <article class="reference-card">
           <figure>
-            <img src="ai_image_reference_assets/sample1_seminar_thumbnail.png" alt="作品1 講座告知サムネイルのImage 2.0参考画像">
+            <div class="reference-image-frame wide"><img src="ai_image_reference_assets/sample1_seminar_thumbnail.png" alt="作品1 講座告知サムネイルのImage 2.0参考画像"></div>
             <figcaption>
               <strong>作品1：講座・告知サムネイル</strong>
               <small>実写風の架空人物を使い、信頼感と申込導線を見せる告知画像です。</small>
@@ -385,19 +425,20 @@ CTA：[LINEで申し込む／今すぐ読む など]
         </article>
         <article class="reference-card">
           <figure>
-            <img src="ai_image_reference_assets/sample2_brain_thumbnail.png" alt="作品2 Brain風販売サムネイルのImage 2.0参考画像">
+            <div class="reference-image-frame wide"><img src="ai_image_reference_assets/sample2_brain_thumbnail.png" alt="作品2 Brain風販売サムネイルのImage 2.0参考画像"></div>
             <figcaption>
               <strong>作品2：Brain風販売サムネイル</strong>
               <small>暗背景、発光感、金バッジ、CTAでクリックされやすい教材感を出します。</small>
             </figcaption>
           </figure>
         </article>
-        <article class="reference-card">
+        <article class="reference-card cover">
           <figure>
-            <img src="ai_image_reference_assets/sample3_kindle_cover.png" alt="作品3 Kindle電子書籍表紙のImage 2.0参考画像">
+            <div class="reference-image-frame"><img src="ai_image_reference_assets/sample3_kindle_cover.png" alt="作品3 Kindle電子書籍表紙のImage 2.0参考画像"></div>
             <figcaption>
               <strong>作品3：Kindle/eBook表紙</strong>
               <small>「売れる」を主役にしたセールスデザイン型の電子書籍表紙です。</small>
+              <small>縦長の表紙は横長画像と同じ枠で切り抜かず、別枠で全体が見えるようにしています。</small>
             </figcaption>
           </figure>
         </article>
