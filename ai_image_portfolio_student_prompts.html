@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI×Canva画像編集マネタイズ同行 生徒用サンプル作成プロンプト集">
-  <title>生徒用｜ポートフォリオ3作品サンプル作成プロンプト</title>
+  <meta name="description" content="AI×Canva画像編集マネタイズ同行 生徒用サンプル作成・出品ページ作成プロンプト集">
+  <title>生徒用｜ポートフォリオ3作品＆出品ページ作成プロンプト</title>
   <style>
     :root {
       --ink: #172033;
@@ -222,6 +222,32 @@
     .links strong { display: block; color: var(--navy); }
     .links small { color: var(--muted); }
 
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(23,42,70,.05);
+    }
+    .info-table th,
+    .info-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+    .info-table th {
+      width: 28%;
+      color: var(--navy);
+      background: #f7fbfb;
+      font-weight: 950;
+    }
+    .info-table tr:last-child th,
+    .info-table tr:last-child td { border-bottom: 0; }
+
     .reference-gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -337,6 +363,7 @@
         <a href="#sample1">作品1</a>
         <a href="#sample2">作品2</a>
         <a href="#sample3">作品3</a>
+        <a href="#listing">出品実践</a>
         <a href="#reference">見本リンク</a>
         <a href="#review">レビュー</a>
         <a href="#check">チェック</a>
@@ -712,9 +739,246 @@ SAMPLE 著
       </div>
     </section>
 
-    <section id="reference">
+    <section id="listing">
       <div class="section-head">
         <div class="section-no">06</div>
+        <div><h2>実際に出品ページを作っていきましょう</h2><p class="lead">3作品を作ったら、最後は全員共通で「告知画像制作サービス」の販売ページを作ります。</p></div>
+      </div>
+
+      <div class="callout">
+        <strong>今回の出品テーマ</strong>
+        講座内では、出品サービスを全員共通で「講座・セミナー・イベントの告知画像を制作します」にします。サービスの型は同じにして、誰向けにするかだけを自分で選びます。
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card accent">
+          <span class="tag">共通</span>
+          <h3>売るもの</h3>
+          <p>講座、セミナー、LINE募集、イベント、キャンペーンなどの告知画像を1枚制作するサービスです。</p>
+        </div>
+        <div class="card orange">
+          <span class="tag orange">個別</span>
+          <h3>変えるもの</h3>
+          <p>AI講師向け、美容サロン向け、占い師向けなど、誰の告知画像を作るかを選びます。</p>
+        </div>
+        <div class="card pink">
+          <span class="tag pink">応用</span>
+          <h3>次に増やすもの</h3>
+          <p>同じ作り方で、Kindle表紙、Brain風サムネ、商品画像などの出品ページにも展開できます。</p>
+        </div>
+      </div>
+
+      <h3>今回の出品ページで決めること</h3>
+      <table class="info-table">
+        <tr><th>出品サービス</th><td>講座・セミナー・イベント告知画像制作</td></tr>
+        <tr><th>納品物</th><td>告知画像1枚。必要に応じてInstagram投稿、LINE告知、X投稿、ブログ用などにサイズ変更。</td></tr>
+        <tr><th>制作方法</th><td>ChatGPT Image 2.0でラフ案を作り、Canvaで文字、余白、配置、色を整える。</td></tr>
+        <tr><th>基本価格</th><td>初回実績作りは3,000円から5,000円目安。慣れたら複数枚セットやサイズ展開で単価を上げる。</td></tr>
+        <tr><th>修正回数</th><td>初心者は1回または2回までにして、修正範囲を明記する。</td></tr>
+        <tr><th>講座後の展開</th><td>同じ構成でKindle表紙、Brain風サムネ、EC商品画像、バナー制作の商品ページを作れる。</td></tr>
+      </table>
+
+      <h3>ペルソナ別の出品タイトル例</h3>
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="tag">AI・講師向け</span>
+          <h4>AI講座・オンライン勉強会の告知画像を制作します</h4>
+          <p>AIスクール、Canva講座、オンライン勉強会、無料セミナーの募集画像に向いています。</p>
+        </div>
+        <div class="card">
+          <span class="tag orange">美容・サロン向け</span>
+          <h4>美容サロン・キャンペーンの告知画像を制作します</h4>
+          <p>新メニュー、限定キャンペーン、予約導線、LINE登録用の画像に向いています。</p>
+        </div>
+        <div class="card">
+          <span class="tag pink">占い・セッション向け</span>
+          <h4>占い鑑定・個別セッションの告知画像を制作します</h4>
+          <p>鑑定募集、体験セッション、期間限定企画、SNS告知に向いています。</p>
+        </div>
+        <div class="card">
+          <span class="tag green">店舗・教室向け</span>
+          <h4>店舗イベント・教室募集の告知画像を制作します</h4>
+          <p>地域イベント、ワークショップ、体験会、店舗キャンペーンに向いています。</p>
+        </div>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：出品コンセプト整理プロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">あなたはココナラ・ランサーズの商品ページ作成に詳しいマーケターです。
+AI画像生成とCanva編集を使って、告知画像制作サービスを出品したいです。
+初心者でも出品しやすく、購入者に価値が伝わるように、出品コンセプトを整理してください。
+
+今回の共通サービス：
+講座・セミナー・イベントの告知画像を制作します
+
+私が選ぶペルソナ：
+[AI講師／美容サロン／占い師／コーチ・カウンセラー／店舗／その他]
+
+想定する購入者の悩み：
+[例：募集画像を作る時間がない、Canvaが苦手、告知画像が素人っぽい、SNSで目立たない]
+
+作れる画像：
+・Instagram投稿用告知画像
+・LINE募集画像
+・セミナー告知画像
+・キャンペーン告知画像
+・ブログやLPに貼る告知バナー
+
+使用ツール：
+ChatGPT Image 2.0、Canva
+
+出力してほしい内容：
+1. 出品タイトル案を5つ
+2. サービスの一言説明
+3. 購入者に刺さるベネフィット
+4. どんな人におすすめか
+5. 出品ページの構成
+6. 注意事項に書くべきこと
+
+条件：
+・成果保証や誇大表現はしない
+・AIを使うことは隠さず、効率よく複数案を作れる強みとして書く
+・初心者っぽく見えない、信頼感のある文章にする
+・購入者が「自分に必要」と思える言葉にする</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：ココナラ用 出品ページ本文テンプレ</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">【タイトル案】
+講座・セミナー・イベント告知画像を制作します
+
+【サービス説明】
+講座、セミナー、イベント、LINE募集、キャンペーン告知などに使える画像を制作します。
+「告知したい内容はあるけれど、画像を作る時間がない」
+「Canvaで作ってみたけれど、なんとなく素人っぽく見える」
+「SNSで目に留まる募集画像が欲しい」
+という方に向けて、AI画像生成とCanva編集を組み合わせて、見やすく伝わる告知画像に整えます。
+
+【こんな方におすすめ】
+・講座やセミナーの募集画像を作りたい方
+・LINE登録、無料相談、体験会への導線を作りたい方
+・InstagramやXで使う告知画像が欲しい方
+・Canvaで作った画像をもっと見やすく整えたい方
+・自分で作る時間を減らしたい個人事業主、講師、店舗運営者の方
+
+【制作内容】
+・告知画像1枚
+・文字入れ
+・配色、余白、配置の調整
+・Canvaでの仕上げ
+・簡単な画像構成のご提案
+
+【ご用意いただくもの】
+・告知したい内容
+・入れたい文字
+・希望サイズ
+・希望の雰囲気
+・参考画像があればURLや画像
+
+【納品形式】
+PNGまたはJPG
+
+【修正】
+軽微な修正は[1回／2回]まで対応します。
+文章の大幅変更、別デザインへの作り直し、追加サイズ作成はオプション対応です。
+
+【注意事項】
+・実績掲載可能な場合は、架空サンプルまたは制作実績として掲載させていただく場合があります
+・著作権や商標権を侵害する素材、ロゴ、既存デザインのコピーは対応できません
+・AI画像生成を使用する場合がありますが、最終的にCanvaで文字や配置を整えて納品します
+・購入前に、用途と希望サイズをお知らせください</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：ランサーズ用 パッケージ本文テンプレ</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">【パッケージ名】
+講座・セミナー・イベントの告知画像を制作します
+
+【キャッチコピー】
+AI画像生成×Canva編集で、SNSやLINEで使いやすい告知画像を見やすく整えます。
+
+【パッケージ内容】
+講座、セミナー、イベント、キャンペーン、LINE募集などに使える告知画像を制作します。
+伝えたい内容を整理し、スマホでも読みやすい文字配置、余白、配色に整えます。
+
+【対応できる画像】
+・Instagram投稿画像
+・LINE募集画像
+・セミナー告知画像
+・イベント告知画像
+・キャンペーン告知画像
+・ブログ、LP用の告知バナー
+
+【基本料金に含まれるもの】
+・告知画像1枚
+・構成の簡単なご提案
+・文字入れ
+・Canvaでのデザイン調整
+・PNGまたはJPG納品
+・軽微な修正[1回／2回]
+
+【制作の流れ】
+1. ご購入前に用途、サイズ、入れたい文字、希望イメージを確認
+2. ラフ案作成
+3. Canvaで文字、余白、配色、配置を調整
+4. 初稿提出
+5. 修正
+6. 納品
+
+【購入者にご用意いただくもの】
+・画像に入れる文章
+・日時、価格、特典、申込方法などの情報
+・希望サイズ
+・希望の色や雰囲気
+・参考画像があればURLまたは画像
+
+【注意事項】
+・実在企業やブランドのロゴを使う場合は、使用許可のある素材のみ対応します
+・既存デザインの完全コピーはできません
+・AI画像生成を制作補助として使用する場合があります
+・大幅な文章変更や別案作成は追加料金となる場合があります</textarea>
+      </div>
+
+      <div class="copybox">
+        <div class="copybox-head"><div class="copybox-title">コピー：ペルソナ別に文章を書き換えるプロンプト</div><button class="copy-btn" type="button">コピー</button></div>
+        <textarea class="copy-text">以下の出品ページ本文を、私が選んだペルソナ向けに自然に書き換えてください。
+サービスの型は「告知画像制作」のままにして、冒頭文、こんな方におすすめ、タイトル、検索キーワードだけをペルソナに合わせてください。
+
+選んだペルソナ：
+[AI講師／美容サロン／占い師／コーチ・カウンセラー／店舗／その他]
+
+売りたいサービス：
+講座・セミナー・イベントの告知画像制作
+
+強み：
+・AI画像生成とCanva編集を組み合わせる
+・スマホで読みやすい文字配置
+・余白と整列を整える
+・SNSやLINE募集に使いやすい
+
+書き換えてほしいもの：
+1. 出品タイトル5案
+2. サービス説明文
+3. こんな方におすすめ
+4. 検索キーワード10個
+5. 出品画像に入れるキャッチコピー案5つ
+
+条件：
+・購入者目線の言葉にする
+・初心者っぽい表現を避ける
+・成果保証、売上保証、絶対に集客できるなどの表現は使わない
+・ココナラやランサーズでそのまま使いやすい文章にする</textarea>
+      </div>
+
+      <div class="callout warning">
+        <strong>講座後の増やし方</strong>
+        今日作るのは「告知画像制作サービス」です。慣れたら同じ手順で「Kindle/eBook表紙を制作します」「Brain・note販売サムネイルを制作します」「EC商品画像を制作します」などに横展開できます。最初から全部を出品せず、まず1つ出して、反応を見ながら増やしていきましょう。
+      </div>
+    </section>
+
+    <section id="reference">
+      <div class="section-head">
+        <div class="section-no">07</div>
         <div><h2>見本リンク</h2><p class="lead">参考画像を探す時に使います。丸コピーではなく、構図や見せ方を学ぶために見ます。</p></div>
       </div>
 
@@ -762,7 +1026,7 @@ SAMPLE 著
 
     <section id="review">
       <div class="section-head">
-        <div class="section-no">07</div>
+        <div class="section-no">08</div>
         <div><h2>生成後のレビュー</h2><p class="lead">できた画像をCanvaで直す前に、AIに改善点を聞きます。</p></div>
       </div>
 
@@ -790,7 +1054,7 @@ SAMPLE 著
 
     <section id="check">
       <div class="section-head">
-        <div class="section-no">08</div>
+        <div class="section-no">09</div>
         <div><h2>Canva修正チェック</h2><p class="lead">Image 2.0で作ったあと、最後は手で整えます。</p></div>
       </div>
 
