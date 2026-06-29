@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クライアントワークプロフィール設定＆案件検索作業会</title>
+  <style>
+    :root {
+      --ink: #4d3a33;
+      --muted: #80675c;
+      --coral: #ff7e89;
+      --mint: #66c6b3;
+      --yellow: #ffd874;
+      --cream: #fffdf8;
+      --peach: #fff3ea;
+      --line: #f6c7bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 12%, #ffe4ea 0 18%, transparent 19%),
+        radial-gradient(circle at 88% 18%, #e2f7f2 0 17%, transparent 18%),
+        radial-gradient(circle at 78% 86%, #fff2bc 0 20%, transparent 21%),
+        var(--cream);
+    }
+    main {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 72px 0;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .78);
+      padding: clamp(24px, 5vw, 48px);
+      box-shadow: 0 18px 50px rgba(255, 126, 137, .14);
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #ffe7ea;
+      color: var(--coral);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 20px 0 12px;
+      color: var(--coral);
+      font-size: clamp(30px, 6vw, 52px);
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.9;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+    a.card {
+      min-height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 0 12px 26px rgba(77, 58, 51, .08);
+    }
+    a.card:hover { transform: translateY(-2px); }
+    .label {
+      width: fit-content;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .student { background: var(--coral); }
+    .teacher { background: var(--mint); }
+    .pdf { background: var(--yellow); color: var(--ink); }
+    h2 {
+      margin: 0;
+      font-size: 21px;
+      line-height: 1.45;
+      letter-spacing: 0;
+    }
+    .note {
+      margin-top: 28px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--peach);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+    @media (max-width: 760px) {
+      main { padding: 34px 0; }
+      .links { grid-template-columns: 1fr; }
+      a.card { min-height: 132px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="panel">
+      <span class="eyebrow">Zoom作業会 公開資料</span>
+      <h1>クライアントワークプロフィール設定＆案件検索作業会</h1>
+      <p>生徒さん向けLP、講師用の企画資料、案件検索・提案判断メモをまとめています。</p>
+
+      <div class="links">
+        <a class="card" href="./clientwork-student-lp.html">
+          <span class="label student">生徒さん向け</span>
+          <h2>作業会LP</h2>
+          <p>宿題ツール、プロフィール作成、提案文テンプレまで。</p>
+        </a>
+        <a class="card" href="./monetize-support-session.html">
+          <span class="label teacher">講師用</span>
+          <h2>構成・募集資料</h2>
+          <p>当日の流れ、募集文、進行内容の整理。</p>
+        </a>
+        <a class="card" href="./clientwork_instructor_case_selection_guide.pdf">
+          <span class="label pdf">PDF</span>
+          <h2>案件検索・提案判断メモ</h2>
+          <p>BPO×AI、金額要相談、高単価化、危険案件チェック。</p>
+        </a>
+      </div>
+
+      <div class="note">公開後、GitHub Pagesの反映に数分かかる場合があります。</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>クライアントワークプロフィール設定＆案件検索作業会</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap");
+
+    :root {
+      --ink: #3b3142;
+      --muted: #756a78;
+      --rose: #ff7aa2;
+      --rose-dark: #d9507c;
+      --mint: #4dbda8;
+      --mint-dark: #2b8275;
+      --peach: #ffb496;
+      --lemon: #ffe38a;
+      --cream: #fff9ee;
+      --paper: #fff7fb;
+      --line: #f6cfe0;
+      --white: #fffefd;
+      --shadow: 0 18px 54px rgba(255, 122, 162, .14);
+      --font: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Tsukushi A Round Gothic", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(45deg, rgba(255, 200, 87, .10) 0 2px, transparent 2px 22px),
+        repeating-linear-gradient(90deg, rgba(77, 189, 168, .07) 0 1px, transparent 1px 34px),
+        linear-gradient(135deg, #fff8ee 0%, #fff1f7 48%, #ecfbff 100%);
+      font-family: var(--font);
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--mint-dark);
+      font-weight: 700;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(270px, .9fr);
+      gap: 24px;
+      align-items: stretch;
+      padding: 34px;
+      border: 2px solid rgba(255, 180, 205, .88);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 2px dashed rgba(255, 122, 162, .32);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      color: var(--rose-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose), var(--mint));
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      color: #392f42;
+      font-size: 42px;
+      line-height: 1.28;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-shadow: 2px 2px 0 #ffe2ed;
+    }
+
+    .lead {
+      margin: 20px 0 0;
+      color: #5d5261;
+      font-size: 17px;
+      line-height: 1.9;
+      font-weight: 500;
+    }
+
+    .hero-card {
+      display: flex;
+      min-height: 280px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border: 2px solid rgba(255, 180, 205, .9);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff1c6 0%, #ffe8f1 54%, #e8fbf8 100%);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 12px;
+      color: #3b3142;
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 800;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mini {
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .68);
+      box-shadow: 0 8px 20px rgba(255, 122, 162, .10);
+    }
+
+    .mini b {
+      display: block;
+      color: var(--rose-dark);
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .mini span {
+      display: block;
+      margin-top: 4px;
+      color: #6f6472;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    .nav a,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 1px solid #b6ebe1;
+      border-radius: 12px;
+      background: #ecfffb;
+      color: #2d756a;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      font-family: var(--font);
+    }
+
+    .button.primary,
+    .nav a.primary {
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--rose), var(--peach));
+      color: var(--white);
+      box-shadow: 0 10px 22px rgba(255, 122, 162, .22);
+    }
+
+    .section {
+      margin-top: 28px;
+      padding: 28px;
+      border: 2px solid rgba(255, 211, 226, .92);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 14px 38px rgba(255, 122, 162, .10);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #ffe1eb;
+    }
+
+    h2 {
+      margin: 0;
+      color: #3d3346;
+      font-size: 26px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border: 1px solid rgba(77, 189, 168, .45);
+      border-radius: 999px;
+      background: #ecfffb;
+      color: #258f7c;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      padding: 20px;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fffefd 0%, #fff8fb 100%);
+      box-shadow: 0 10px 24px rgba(255, 122, 162, .08);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--rose-dark);
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      font-weight: 500;
+    }
+
+    .steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+      padding: 16px;
+      border: 2px solid #ffd7e5;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, .9);
+    }
+
+    .num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 84px;
+      border: 1px solid #ffd185;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff0b8, #ffe6ef);
+      color: #5d4360;
+      font-size: 15px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .step h3 {
+      margin: 2px 0 8px;
+      color: #3b3142;
+      font-size: 18px;
+      line-height: 1.55;
+      font-weight: 800;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      font-weight: 500;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      position: relative;
+      padding: 9px 0 9px 28px;
+      border-bottom: 1px solid rgba(246, 207, 224, .78);
+      color: #5d5261;
+      font-size: 15px;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+
+    li:last-child {
+      border-bottom: 0;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 4px;
+      background: var(--lemon);
+      transform: rotate(45deg);
+    }
+
+    .homework {
+      border-color: #b6ebe1;
+      background: linear-gradient(180deg, #f1fffc 0%, #fffefd 100%);
+    }
+
+    .copy-box {
+      margin-top: 16px;
+      overflow: hidden;
+      border: 2px solid #ffd7e5;
+      border-radius: 16px;
+      background: #fffefd;
+      box-shadow: 0 10px 24px rgba(255, 122, 162, .08);
+    }
+
+    .copy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid #ffe1eb;
+      background: #fff8fb;
+    }
+
+    .copy-head strong {
+      color: #3b3142;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .copy-button {
+      min-height: 34px;
+      padding: 7px 12px;
+      border: 1px solid #b6ebe1;
+      border-radius: 10px;
+      background: #ecfffb;
+      color: #2d756a;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      padding: 16px;
+      border: 0;
+      outline: 0;
+      background: #fffefd;
+      color: #4d4352;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.85;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 16px;
+      border-left: 5px solid var(--rose);
+      border-radius: 0 14px 14px 0;
+      background: #fff1f6;
+      color: #704154;
+      font-size: 15px;
+      line-height: 1.85;
+      font-weight: 600;
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding: 24px;
+      border-radius: 18px;
+      background: #3b3142;
+      color: #fffefd;
+      text-align: center;
+    }
+
+    .footer h2 {
+      color: #fffefd;
+    }
+
+    .footer p {
+      margin: 10px auto 0;
+      max-width: 760px;
+      color: #f1dfeb;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    @media (max-width: 860px) {
+      .page {
+        padding: 18px 12px 40px;
+      }
+
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 26px 18px;
+      }
+
+      h1 {
+        font-size: 31px;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+
+      .section {
+        padding: 22px 16px;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .tag {
+        margin-top: 10px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .num {
+        justify-content: flex-start;
+        min-height: auto;
+        padding: 12px 14px;
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Client Work First Step</p>
+        <h1>クライアントワーク<br>プロフィール設定＆<br>案件検索作業会</h1>
+        <p class="lead">このページは、作業会に参加する生徒さん向けの進め方ガイドです。当日はプロフィールの考え方と案件検索の見方を学び、作業会後に診断ツールを使ってジャンル決め・プロフィール作成・添削依頼まで進めていきます。</p>
+        <div class="nav">
+          <a class="primary" href="https://ahaha48.github.io/Ai_monetize/ai-monetize-site.html" target="_blank" rel="noopener">診断ツールを開く</a>
+          <a href="#homework">宿題を見る</a>
+          <a href="#copy">コピペ欄へ</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div>
+          <h2>この会でできるようになること</h2>
+          <p class="lead" style="font-size:15px;margin-top:0">自分に合うジャンルを決め、プロフィール文を整え、BPOを中心に応募しやすい案件を探せるようになることがゴールです。</p>
+        </div>
+        <div class="mini-grid">
+          <div class="mini"><b>3時間</b><span>Zoom作業会</span></div>
+          <div class="mini"><b>11,000円</b><span>少人数制</span></div>
+          <div class="mini"><b>診断</b><span>ジャンル決め</span></div>
+          <div class="mini"><b>添削</b><span>作業会後に個別依頼</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>当日の流れ</h2>
+        <span class="tag">Zoom内でやること</span>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">STEP 1</div>
+          <div>
+            <h3>最初にマインドセットを整える</h3>
+            <p>1件応募して1件取れるものではありません。20件に1件通れば良い方、という前提で「落ちたら終わり」ではなく「改善材料が増えた」と捉える考え方を共有します。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">STEP 2</div>
+          <div>
+            <h3>診断ツールの使い方を確認する</h3>
+            <p>AIマネタイズ完全ロードマップを使い、作業会後に適性診断を受けて、自分に合うクライアントワークのジャンルを決める流れを説明します。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">STEP 3</div>
+          <div>
+            <h3>プロフィール設定と添削依頼の流れを確認する</h3>
+            <p>プロフィール文、プロフィール画像、アイコンの注意点を確認します。添削は当日その場ではなく、作業会後に各自から講師宛に依頼してもらいます。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">STEP 4</div>
+          <div>
+            <h3>BPO案件を一緒に探す</h3>
+            <p>クラウドワークスでBPO系案件を見ながら、初心者でも狙いやすい案件、避けたい案件、詐欺まがい案件、「金額は要相談」の見方を確認します。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">STEP 5</div>
+          <div>
+            <h3>提案文・単価アップ・信頼獲得につなげる</h3>
+            <p>案件文から相手の課題を読み取り、提案文でどう伝えるかを整理します。最後に、早め納品・報連相・2割共有で信用を積み上げる考え方をまとめます。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section homework" id="homework">
+      <div class="section-header">
+        <h2>作業会後の宿題</h2>
+        <span class="tag">この順番で進めてください</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>1. 適性診断をする</h3>
+          <p><a href="https://ahaha48.github.io/Ai_monetize/ai-monetize-site.html" target="_blank" rel="noopener">AIマネタイズ完全ロードマップ</a>を開き、適性診断を進めます。自分に向いているジャンルをまず仮決めしましょう。</p>
+        </article>
+        <article class="card">
+          <h3>2. プロフィール文を作る</h3>
+          <p>診断結果をもとに、ツール内のプロフィール作成パートに沿ってプロフィール文を作ります。何でもできる人にせず、まずはジャンルを絞って「何屋さんか」が伝わる文章にします。</p>
+        </article>
+        <article class="card">
+          <h3>3. 添削依頼を送る</h3>
+          <p>作成したプロフィール文、プロフィールURLまたはスクリーンショット、狙いたいジャンルをまとめて講師宛に送ってください。</p>
+        </article>
+      </div>
+      <div class="note">プロフィール添削は「作業会の後」に個別で行います。まずは診断結果に沿って一度作り切ることが大切です。</div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>プロフィールで見るポイント</h2>
+        <span class="tag">添削前にセルフチェック</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>文章のチェック</h3>
+          <ul>
+            <li>何ができる人かが冒頭で伝わる</li>
+            <li>何でもかんでも全部入りのプロフィールになっていない</li>
+            <li>最初はジャンルを絞り、「何屋さんか」が分かる</li>
+            <li>プロフィールを見ただけで、提供できる価値が伝わる</li>
+            <li>狙うジャンルとプロフィール内容が一致している</li>
+            <li>「初心者ですが」「未経験ですが」「現在学習中です」と書いていない</li>
+            <li>学習中アピールではなく、今提供できる価値に言い換えている</li>
+            <li>「頑張ります」ではなく、相手への貢献が書けている</li>
+            <li>対応できること・納期・連絡姿勢が具体的</li>
+            <li>クライアントの課題解決につながる表現になっている</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>画像のチェック</h3>
+          <ul>
+            <li>アイコン画像に安心感・清潔感がある</li>
+            <li>暗すぎる画像や雑な画像になっていない</li>
+            <li>カバー画像がある場合、提供内容と雰囲気が合っている</li>
+            <li>顔出しが難しい場合も、人物感や親しみやすさがある</li>
+            <li>プロフィール全体が「依頼して大丈夫そう」に見える</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">「初心者ですが」「未経験ですが」「現在学習中です」は、親切な自己開示に見えて、初心者狙いのDMやスクール誘導案件の標的になりやすい言葉です。プロフィールでは弱みではなく、相手に提供できる価値を前面に出しましょう。</div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>案件検索で見るポイント</h2>
+        <span class="tag">BPO・要相談・安全確認</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>BPOが狙い目な理由</h3>
+          <p>事務、リサーチ、入力、運用補助など、初心者でも入り口を作りやすく、継続につながりやすい案件が見つかりやすいジャンルです。</p>
+        </article>
+        <article class="card">
+          <h3>「金額は要相談」の見方</h3>
+          <p>避けるだけではなく、相手の課題に合わせて提案しやすい余白がある案件として見ることもできます。提案文で整理して伝えましょう。</p>
+        </article>
+        <article class="card">
+          <h3>危ない案件の見分け方</h3>
+          <p>低額の大量募集、外部LINE誘導、Zoom説明会誘導、作業後に高額スクールへ誘導する案件、条件が曖昧すぎる案件には注意します。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>案件文の読み解き方</h2>
+        <span class="tag">提案文に変換する前の準備</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>依頼文から読み取ること</h3>
+          <ul>
+            <li>クライアントが最終的に欲しい成果物は何か</li>
+            <li>今どこで困っていそうか、ボトルネックはどこか</li>
+            <li>急いでいるのか、丁寧さを重視しているのか</li>
+            <li>継続依頼につながりそうな作業か</li>
+            <li>こちらから確認すべきことは何か</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>提案文に入れること</h3>
+          <ul>
+            <li>案件文のどこを見て応募したのか</li>
+            <li>クライアントの困りごとをどう捉えたのか</li>
+            <li>自分ならどの部分を改善・サポートできるのか</li>
+            <li>進め方、確認方法、納品までの流れ</li>
+            <li>早めの共有・報連相・納期意識</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">「お役に立てます」だけでは弱いです。「依頼文の〇〇から、△△がボトルネックだと感じました。そのため□□の形でサポートできます」まで書くと、テンプレ感が減り、相手に刺さりやすくなります。</div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>提案文の基本構成</h2>
+        <span class="tag">この順番で書くと伝わりやすい</span>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">1</div>
+          <div>
+            <h3>案件を見た理由を書く</h3>
+            <p>「〇〇という業務内容を拝見し、△△の部分でお力になれると感じました」のように、案件文の具体的な箇所に触れます。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <div>
+            <h3>ボトルネックの仮説を書く</h3>
+            <p>「現在は〇〇に時間がかかっているのではないか」「情報整理や運用部分が負担になっているのではないか」と、相手の困りごとを言語化します。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <div>
+            <h3>自分ができる改善案を書く</h3>
+            <p>「リスト化」「作業手順の整理」「進捗共有」「納品形式の統一」など、具体的にどのようにサポートできるかを書きます。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">4</div>
+          <div>
+            <h3>進め方と安心材料を書く</h3>
+            <p>早めの確認、2割共有、報連相、納期より早い提出など、顔が見えない取引でも安心して任せられる材料を入れます。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>初心者を狙う危ない案件に注意</h2>
+        <span class="tag">お金や個人情報を守る</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>低額・大量募集からの誘導</h3>
+          <p>「初心者OK」「簡単作業」などで低額募集し、納品後に「継続にはZoom説明会へ」「LINEに追加して」と誘導されるケースがあります。</p>
+        </article>
+        <article class="card">
+          <h3>スクール勧誘への流れ</h3>
+          <p>Zoomに入ると集団説明会で「もっとスキルアップが必要」「継続的に仕事を取るには学習が必要」と言われ、高額スクールへ案内されることがあります。</p>
+        </article>
+        <article class="card">
+          <h3>タスク型の囲い込み</h3>
+          <p>プロンプトや課題を渡され、作業しているつもりが、気づいたらスクールのコンテンツをこなしている状態になるケースもあります。</p>
+        </article>
+      </div>
+      <div class="two-col" style="margin-top:16px">
+        <div class="card">
+          <h3>絶対にしないこと</h3>
+          <ul>
+            <li>応募していないDMに安易に返信しない</li>
+            <li>外部LINEや外部Zoomへすぐ移動しない</li>
+            <li>住所・電話番号・生年月日などの個人情報を送らない</li>
+            <li>銀行口座や振込先情報を個別に教えない</li>
+            <li>仕事を受けるために先にお金を払わない</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>安全に進めるための基準</h3>
+          <ul>
+            <li>お金のやり取りはプラットフォーム上で行う</li>
+            <li>銀行口座を個別に伝える必要は基本的にない</li>
+            <li>継続案件はプラットフォーム上の契約更新で進める</li>
+            <li>怪しいと感じたら返信せず、講師に相談する</li>
+            <li>外部誘導や個人情報要求があれば見送る</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">「仕事をもらう側だから断りづらい」と感じる必要はありません。個人情報やお金を守ることが最優先です。少しでも違和感がある案件は、応募前・返信前に相談してください。</div>
+    </section>
+
+    <section class="section" id="copy">
+      <div class="section-header">
+        <h2>コピペボックス</h2>
+        <span class="tag">必要なところを書き換えて使えます</span>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <strong>プロフィール添削依頼テンプレート</strong>
+          <button class="copy-button" data-copy="profile-request">コピー</button>
+        </div>
+        <textarea id="profile-request">【プロフィール添削依頼】
+お名前：
+
+診断ツールの結果：
+・向いているジャンルTOP3：
+・今回まず狙いたいジャンル：
+
+使う予定の媒体：
+例）クラウドワークス／ランサーズ／ココナラ
+
+プロフィール文：
+ここに作成したプロフィール文を貼ります。
+
+プロフィールURLまたはスクリーンショット：
+ここにURL、または画像を添付します。
+
+見てほしいところ：
+例）冒頭文が弱くないか／ジャンルと合っているか／初心者感が出すぎていないか／画像がこのままでよいか
+
+よろしくお願いします。</textarea>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <strong>案件文分析用 ChatGPT / GPTs プロンプト</strong>
+          <button class="copy-button" data-copy="job-analysis-prompt">コピー</button>
+        </div>
+        <textarea id="job-analysis-prompt">あなたはクラウドワークス・ランサーズの提案文作成をサポートする専門家です。
+以下の案件文を読み取り、初心者でも誠実に応募できる提案内容を整理してください。
+
+【案件URL】
+ここにURLを貼る
+
+【案件文】
+ここに案件本文を貼る
+
+【私のプロフィール】
+・得意ジャンル：
+・できること：
+・過去経験：
+・使えるツール：
+・対応できる時間：
+
+以下の形式で出してください。
+
+1. このクライアントが本当に求めていそうなこと
+2. 案件文から読み取れるボトルネック・困りごと
+3. 私が提案できる具体的なサポート内容
+4. 応募前に確認した方がよい質問
+5. 避けた方がよい危険サインがあるか
+6. この案件に合わせた提案文の下書き
+
+注意点：
+・「初心者ですが」「未経験ですが」「勉強中です」は使わないでください。
+・「お役に立てます」だけで終わらせず、どの点で役に立てるのか具体化してください。
+・案件文の内容に触れた、テンプレ感の少ない提案文にしてください。
+・外部LINE誘導、Zoom説明会誘導、個人情報要求、先払い要求がありそうな場合は注意喚起してください。</textarea>
+      </div>
+      <div class="note">クラウドワークスなどログインが必要な案件ページは、URLだけではChatGPTやGPTsが内容を読めないことがあります。必ず「案件URL」と一緒に「案件本文」も貼り付けて使ってください。</div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <strong>提案文下書きテンプレート</strong>
+          <button class="copy-button" data-copy="proposal-draft">コピー</button>
+        </div>
+        <textarea id="proposal-draft">はじめまして、〇〇と申します。
+今回の案件文を拝見し、【案件文の中で触れるポイント】の部分でお力になれると感じ、応募いたしました。
+
+特に、【クライアントが困っていそうなこと・ボトルネック】が課題になっているのではないかと感じました。
+そのため、私は【自分ができる具体的なサポート】という形で、作業の負担軽減や進行のスムーズ化に貢献できると考えています。
+
+【お力になれそうなこと】
+・【具体的なサポート1】
+・【具体的なサポート2】
+・【具体的なサポート3】
+
+【進め方】
+まずは【確認したいこと】を確認し、方向性をすり合わせたうえで進めます。
+作業の途中でも、2割ほど進んだ段階で一度共有し、認識のズレがないようにします。
+
+【納期・連絡について】
+納期より早めの提出を意識し、こまめな報連相を大切にします。
+顔の見えないお取引だからこそ、進捗共有と確認を丁寧に行います。
+
+ご不明点があればお気軽にご相談ください。
+どうぞよろしくお願いいたします。</textarea>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2>最後に大事な考え方</h2>
+        <span class="tag">応募は改善しながら数を打つ</span>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>実績ゼロ期の考え方</h3>
+          <ul>
+            <li>1件応募して1件取れるものではない</li>
+            <li>20件に1件通れば良い方と考える</li>
+            <li>最初は小さな金額の案件にも応募して実績を作る</li>
+            <li>通らない時は、プロフィール・提案文・案件選びを見直す</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>信用を積む行動</h3>
+          <ul>
+            <li>納期より早く納品する</li>
+            <li>報連相を徹底する</li>
+            <li>2割できた時点で早めに共有する</li>
+            <li>相手の不安を残さないやり取りをする</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">クライアントワークで大切なのは「自分が何をできるか」よりも、「相手の課題をどう解決できるか」です。プロフィールも提案文も、この視点で整えていきましょう。</div>
+    </section>
+
+    <section class="footer">
+      <h2>作業会後は、まず診断ツールから始めましょう</h2>
+      <p>診断結果をもとにジャンルを仮決めし、プロフィール文を作り、添削依頼テンプレートを使って送ってください。最初の一歩は、完璧よりも「一度出して改善する」ことです。</p>
+      <div class="nav" style="justify-content:center">
+        <a class="primary" href="https://ahaha48.github.io/Ai_monetize/ai-monetize-site.html" target="_blank" rel="noopener">診断ツールを開く</a>
+        <a href="#copy">テンプレートへ戻る</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const target = document.getElementById(button.dataset.copy);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.value);
+          const original = button.textContent;
+          button.textContent = "コピーしました";
+          setTimeout(() => {
+            button.textContent = original;
+          }, 1600);
+        } catch (error) {
+          target.select();
+          document.execCommand("copy");
+          button.textContent = "コピーしました";
+          setTimeout(() => {
+            button.textContent = "コピー";
+          }, 1600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
